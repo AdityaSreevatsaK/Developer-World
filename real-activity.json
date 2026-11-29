@@ -1,12 +1,17 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-11-28T10:50:15.988Z",
+  "generated_at": "2026-11-29T10:56:26.569Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
   },
   "repositories": [
+    {
+      "full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "name": "agentic-engineering-toolkit",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit"
+    },
     {
       "full_name": "AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
       "name": "Taiyou-Manga-Storage-Controller",
@@ -16,6 +21,11 @@
       "full_name": "AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
       "name": "Taiyou-Novels-Storage-Controller",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller"
+    },
+    {
+      "full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "name": "Taiyous-Anime-Library",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library"
     },
     {
       "full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
@@ -34,86 +44,6 @@
     }
   ],
   "activity": [
-    {
-      "id": "public-21029069079",
-      "kind": "issue_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "occurred_at": "2026-11-23T16:25:53Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "count": 1
-    },
-    {
-      "id": "public-21029162514",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "occurred_at": "2026-11-23T16:26:42Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "count": 1
-    },
-    {
-      "id": "public-21029627381",
-      "kind": "issue_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "occurred_at": "2026-11-23T16:31:00Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "count": 1
-    },
-    {
-      "id": "public-21029652938",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
-      "occurred_at": "2026-11-23T16:31:14Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
-      "count": 1
-    },
-    {
-      "id": "public-21029817160",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Shared-Core",
-      "occurred_at": "2026-11-23T16:32:44Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Shared-Core",
-      "count": 1
-    },
-    {
-      "id": "public-21030033950",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
-      "occurred_at": "2026-11-23T16:34:43Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
-      "count": 1
-    },
-    {
-      "id": "public-21030133636",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
-      "occurred_at": "2026-11-23T16:35:37Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
-      "count": 1
-    },
-    {
-      "id": "public-21030768511",
-      "kind": "issue_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
-      "occurred_at": "2026-11-23T16:41:35Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
-      "count": 1
-    },
-    {
-      "id": "public-21033595640",
-      "kind": "issue_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
-      "occurred_at": "2026-11-23T17:08:06Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
-      "count": 1
-    },
-    {
-      "id": "public-21042872170",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "occurred_at": "2026-11-23T18:39:35Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "count": 1
-    },
     {
       "id": "public-21151900434",
       "kind": "pr_opened",
@@ -233,18 +163,77 @@
       "occurred_at": "2026-11-26T14:46:07Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyous-Shared-Core",
       "count": 1
+    },
+    {
+      "id": "public-21592675982",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-11-28T18:13:56Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit",
+      "count": 1
+    },
+    {
+      "id": "public-21592734695",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
+      "occurred_at": "2026-11-28T18:15:05Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
+      "count": 1
+    },
+    {
+      "id": "public-21595123526",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
+      "occurred_at": "2026-11-28T19:04:21Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
+      "count": 1
+    },
+    {
+      "id": "public-21595417141",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Shared-Core",
+      "occurred_at": "2026-11-28T19:10:23Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Shared-Core",
+      "count": 1
+    },
+    {
+      "id": "public-21595790875",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-28T19:17:59Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library",
+      "count": 1
+    },
+    {
+      "id": "public-21597516380",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Shared-Core",
+      "occurred_at": "2026-11-28T19:53:48Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Shared-Core",
+      "count": 1
+    },
+    {
+      "id": "public-21626026622",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-11-29T07:30:31Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library",
+      "count": 1
+    },
+    {
+      "id": "public-21632555552",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Personal-Library",
+      "occurred_at": "2026-11-29T10:07:30Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Personal-Library",
+      "count": 1
     }
   ],
   "contribution_calendar": {
-    "from": "2025-11-29",
-    "to": "2026-11-28",
-    "total_contributions": 2641,
+    "from": "2025-11-30",
+    "to": "2026-11-29",
+    "total_contributions": 2666,
     "days": [
-      {
-        "date": "2025-11-29",
-        "count": 4,
-        "level": "FIRST_QUARTILE"
-      },
       {
         "date": "2025-11-30",
         "count": 0,
@@ -2062,8 +2051,13 @@
       },
       {
         "date": "2026-11-28",
-        "count": 0,
-        "level": "NONE"
+        "count": 4,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-11-29",
+        "count": 25,
+        "level": "FIRST_QUARTILE"
       }
     ]
   },
