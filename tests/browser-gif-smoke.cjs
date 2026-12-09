@@ -79,13 +79,32 @@ function cdp(url){
  };
 }
 async function main(){
- const server=createServer(),profile=fs.mkdtempSync(path.join(os.tmpdir(),"dw-browser-"));
- let chrome=null,connection=null;
+ const profile=fs.mkdtempSync(path.join(os.tmpdir(),"dw-browser-"));
+ const mode=process.env.DW_SAMPLE||"showcase";
+ const mock=["calendar-sparse","calendar-empty"].includes(mode),reference=mode==="calendar-reference";
+ let server=null,chrome=null,connection=null,expectedTotal=null;
  try{
+  if(!["showcase","real","calendar-sparse","calendar-empty","calendar-reference"].includes(mode))throw Error("Unknown DW_SAMPLE: "+mode);
+  let root=path.resolve(__dirname,"..");
+  if(mock){
+   // Isolated test-only GraphQL-shaped data. Never overwrite or publish real assets.
+   const tempRoot=path.join(profile,"fixture");fs.mkdirSync(tempRoot);
+   for(const name of ["index.html","renderer.js","gif.js"])fs.copyFileSync(path.join(root,name),path.join(tempRoot,name));
+   const start=Date.parse("2025-11-18T00:00:00Z");
+   const days=Array.from({length:365},(_,i)=>{
+    const count=mode==="calendar-sparse"&&i%17===0?2:0;
+    return {date:new Date(start+i*86400000).toISOString().slice(0,10),count,level:count?"FIRST_QUARTILE":"NONE"};
+   });
+   const snapshot={schema_version:"1",source:"github",generated_at:"2026-11-17T08:00:00Z",user:{login:"mock-calendar-test"},repositories:[],activity:[],contribution_calendar:{from:days[0].date,to:days.at(-1).date,total_contributions:days.reduce((s,d)=>s+d.count,0),days}};
+   fs.writeFileSync(path.join(tempRoot,"real-activity.json"),JSON.stringify(snapshot));
+   root=tempRoot;
+  }
+  const preset=mode==="showcase"?"showcase":"real";
+  if(preset==="real")expectedTotal=JSON.parse(fs.readFileSync(path.join(root,"real-activity.json"),"utf8")).contribution_calendar.total_contributions;
+  server=createServer(root);
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
   const port=server.address().port;
-  const mode=process.env.DW_SAMPLE==="real"?"real":"showcase";
-  const url="http://127.0.0.1:"+port+"/?sample="+mode+"&layout=archipelago&theme=dark";
+  const url="http://127.0.0.1:"+port+"/?sample="+preset+"&layout=archipelago&theme=dark";
   chrome=spawn(chromeExecutable(),[
    "--headless=new","--no-sandbox","--disable-gpu","--disable-dev-shm-usage",
    "--disable-extensions","--no-first-run","--no-default-browser-check",
@@ -114,10 +133,10 @@ async function main(){
   };
   const ready=await until(async()=>{
    const info=await evaluate('({dates:document.querySelectorAll("svg [data-date]").length,sample:document.querySelector("#sample")?.value,layout:document.querySelector("#layout")?.value,status:document.querySelector("#status")?.textContent})');
-   return info?.dates===371&&info.status?.includes(mode==="real"?"REAL GITHUB CONTRIBUTIONS":"212 dates")?info:null;
+   return info?.dates===371&&info.status?.includes(preset==="real"?"REAL GITHUB CONTRIBUTIONS":"212 dates")?info:null;
   },"GitHub contribution calendar DOM",30000);
-  if(ready.sample!==mode||ready.layout!=="archipelago")throw Error("Incorrect browser preset: "+JSON.stringify(ready));
-  await evaluate('(() => {window.__gifSmoke=null;const original=window.DeveloperWorldGif.createGif;window.DeveloperWorldGif.createGif=function(frames,width,height,delay){const bytes=original.apply(this,arguments);window.__gifSmoke={magic:Array.from(bytes.slice(0,6),b=>String.fromCharCode(b)).join(""),size:bytes.length,frames:frames.length,width,height,delay};window.__gifSmokeBytes=bytes;return bytes;};document.querySelector("#gif").click();return true;})()');
+  if(ready.sample!==preset||ready.layout!=="archipelago")throw Error("Incorrect browser preset: "+JSON.stringify(ready));
+  await evaluate('(() => {window.__gifSmoke=null;window.__frameTrace=[];const render=window.DeveloperWorld.render;window.DeveloperWorld.render=function(raw,opts){const svg=render.apply(this,arguments);if(Number.isInteger(opts?.frame)){window.__frameTrace.push({date:opts.revealDate,slots:(svg.match(/data-date=/g)||[]).length,total:[...svg.matchAll(/data-units="([0-9]+)"/g)].reduce((s,m)=>s+Number(m[1]),0)});}return svg;};const original=window.DeveloperWorldGif.createGif;window.DeveloperWorldGif.createGif=function(frames,width,height,delay){const bytes=original.apply(this,arguments);window.__gifSmoke={magic:Array.from(bytes.slice(0,6),b=>String.fromCharCode(b)).join(""),size:bytes.length,frames:frames.length,width,height,delay};window.__gifSmokeBytes=bytes;return bytes;};document.querySelector("#gif").click();return true;})()');
   const gif=await until(async()=>{
    const info=await evaluate('({data:window.__gifSmoke,status:document.querySelector("#status")?.textContent,busy:document.querySelector("#gif")?.disabled})');
    if(info.status?.startsWith("GIF export failed:"))throw Error(info.status);
@@ -127,7 +146,10 @@ async function main(){
      gif.frames!==16||gif.size<5000||gif.size>12*1024*1024){
     throw Error("GIF export metadata unexpected: "+JSON.stringify(gif));
   }
-  // Keep one real browser-produced GIF as a downloadable, profile-ready CI artifact.
+  const trace=await evaluate("window.__frameTrace");
+  if(trace.length!==16||trace.some(f=>f.slots!==371))throw Error("Invalid rendered frame geometry");
+  if(expectedTotal!==null&&(trace.at(-1).total!==expectedTotal||trace.some((f,i)=>!f.date||i>0&&(f.date<trace[i-1].date||f.total<trace[i-1].total))))throw Error("Calendar reveal or final total incorrect: "+JSON.stringify(trace));
+  // Keep only original showcase/live outputs, never mock or offline reference GIFs.
   const encoded=await evaluate('(() => {const bytes=window.__gifSmokeBytes;if(!bytes)throw Error("GIF capture missing");let parts=[];for(let i=0;i<bytes.length;i+=16384)parts.push(String.fromCharCode(...bytes.subarray(i,i+16384)));return btoa(parts.join(""));})()');
   const sample=Buffer.from(encoded,"base64");
   if(sample.length!==gif.size||sample.subarray(0,6).toString("ascii")!=="GIF89a")throw Error("Browser GIF bytes invalid");
@@ -135,10 +157,14 @@ async function main(){
   if(delays.length!==16||delays.slice(0,-1).some(n=>n!==45)||delays.at(-1)!==1000)
    throw Error("Completed-world GIF hold is not ten seconds: "+JSON.stringify(delays));
   console.log("Verified animated GIF timing:",JSON.stringify(delays),"centiseconds");
-  const output=path.resolve(__dirname,"../"+(mode==="real"?"previews/real-archipelago.gif":"exports/archipelago-showcase.gif"));
-  fs.mkdirSync(path.dirname(output),{recursive:true});
-  fs.writeFileSync(output,sample);
-  console.log("Browser GIF export passed:",JSON.stringify(gif),"saved:",output);
+  if(mock||reference){
+   console.log("Offline calendar browser regression passed:",mode,JSON.stringify(gif),"no output published");
+  }else{
+   const output=path.resolve(__dirname,"../"+(mode==="real"?"previews/real-archipelago.gif":"exports/archipelago-showcase.gif"));
+   fs.mkdirSync(path.dirname(output),{recursive:true});
+   fs.writeFileSync(output,sample);
+   console.log("Browser GIF export passed:",JSON.stringify(gif),"saved:",output);
+  }
  }finally{
   if(connection)connection.socket.close();
   if(chrome&&chrome.exitCode===null){
@@ -148,7 +174,7 @@ async function main(){
     chrome.kill("SIGTERM");
    });
   }
-  await new Promise(resolve=>server.close(resolve));
+  if(server?.listening)await new Promise(resolve=>server.close(resolve));
   // Some Chromium children briefly retain files after the parent exits.
   // A cleanup race must never hide a successful rendering/GIF assertion.
   try{fs.rmSync(profile,{force:true,recursive:true,maxRetries:20,retryDelay:200});}

@@ -154,18 +154,17 @@ async function exportGif(){
  if(!source)return;
  stop();var button=el("gif");button.disabled=true;
  var layout=el("layout").value,theme=el("theme").value;
- var count=Math.min(16,Math.max(8,normal.activity.length+1));
+ // Freeze the selected snapshot for the entire asynchronous export.
+ var exportSource=source,exportNormal=normal;
  var width=896,height=280;
  var canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
  var context=canvas.getContext("2d",{willReadFrequently:true});
  try{
   if(!context)throw Error("Canvas 2D unavailable");
-  var frames=[];
+  var plan=DeveloperWorldGif.planFrames(exportNormal),count=plan.length,frames=[];
   for(var i=0;i<count;i++){
-   var step=Math.round(i*normal.activity.length/(count-1)),days=normal.contribution_calendar?.days;
-   var options={layout:layout,theme:theme,animated:false,progress:days?normal.activity.length:step,frame:i};
-   if(days?.length)options.revealDate=days[Math.round(i*(days.length-1)/(count-1))].date;
-   var svg=DeveloperWorld.render(source,options);
+   var options={layout:layout,theme:theme,animated:false,...plan[i].options};
+   var svg=DeveloperWorld.render(exportSource,options);
    var url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
    try{
     var img=new Image();
@@ -179,12 +178,12 @@ async function exportGif(){
   }
   // Keep the fully built world visible for ten seconds before the loop
   // restarts. Intermediate dates still advance every 450 ms.
-  var frameDelays=frames.map(function(_,index){return index===frames.length-1?1000:45;});
+  var frameDelays=plan.map(function(frame){return frame.delay;});
   var gif=DeveloperWorldGif.createGif(frames,width,height,frameDelays);
   var download=URL.createObjectURL(new Blob([gif],{type:"image/gif"}));
   var link=document.createElement("a");
   link.href=download;
-  link.download="developer-world-"+layout+"-"+theme+(normal.source==="demo"?"-demo":"")+".gif";
+  link.download="developer-world-"+layout+"-"+theme+(exportNormal.source==="demo"?"-demo":"")+".gif";
   document.body.appendChild(link);link.click();link.remove();
   setTimeout(function(){URL.revokeObjectURL(download);},5000);
   el("status").textContent="GIF created ("+Math.round(gif.length/1024)+" KiB). Generated only from the supplied snapshot.";
