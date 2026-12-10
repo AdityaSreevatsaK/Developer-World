@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-09T15:26:45.755Z",
+  "generated_at": "2026-12-10T17:14:59.568Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -74,22 +74,6 @@
     }
   ],
   "activity": [
-    {
-      "id": "public-22392996908",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
-      "occurred_at": "2026-12-05T19:25:22Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22425253667",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "occurred_at": "2026-12-06T06:34:53Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "count": 1
-    },
     {
       "id": "public-22435755176",
       "kind": "pr_opened",
@@ -417,18 +401,29 @@
       "occurred_at": "2026-12-09T09:43:17Z",
       "url": "https://github.com/AdityaSreevatsaK/Open-Source-Metro",
       "count": 1
+    },
+    {
+      "id": "public-22857824711",
+      "kind": "pr_opened",
+      "repo_full_name": "wheelgap/wheelgap",
+      "occurred_at": "2026-12-09T18:07:46Z",
+      "url": "https://github.com/wheelgap/wheelgap",
+      "count": 1
+    },
+    {
+      "id": "public-22862070187",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Constellation",
+      "occurred_at": "2026-12-09T18:45:33Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Constellation",
+      "count": 1
     }
   ],
   "contribution_calendar": {
-    "from": "2025-12-10",
-    "to": "2026-12-09",
-    "total_contributions": 3105,
+    "from": "2025-12-11",
+    "to": "2026-12-10",
+    "total_contributions": 3169,
     "days": [
-      {
-        "date": "2025-12-10",
-        "count": 1,
-        "level": "FIRST_QUARTILE"
-      },
       {
         "date": "2025-12-11",
         "count": 0,
@@ -2107,7 +2102,7 @@
       {
         "date": "2026-11-11",
         "count": 79,
-        "level": "SECOND_QUARTILE"
+        "level": "FIRST_QUARTILE"
       },
       {
         "date": "2026-11-12",
@@ -2132,16 +2127,16 @@
       {
         "date": "2026-11-16",
         "count": 248,
-        "level": "FOURTH_QUARTILE"
+        "level": "THIRD_QUARTILE"
       },
       {
         "date": "2026-11-17",
         "count": 166,
-        "level": "THIRD_QUARTILE"
+        "level": "SECOND_QUARTILE"
       },
       {
         "date": "2026-11-18",
-        "count": 309,
+        "count": 340,
         "level": "FOURTH_QUARTILE"
       },
       {
@@ -2152,11 +2147,11 @@
       {
         "date": "2026-11-20",
         "count": 247,
-        "level": "FOURTH_QUARTILE"
+        "level": "THIRD_QUARTILE"
       },
       {
         "date": "2026-11-21",
-        "count": 153,
+        "count": 165,
         "level": "SECOND_QUARTILE"
       },
       {
@@ -2246,7 +2241,12 @@
       },
       {
         "date": "2026-12-09",
-        "count": 30,
+        "count": 40,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-10",
+        "count": 12,
         "level": "FIRST_QUARTILE"
       }
     ]
