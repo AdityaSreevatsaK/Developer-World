@@ -54,7 +54,19 @@ function createGif(rgbaFrames,width,height,delayCentiseconds=45){
  out.push(0x3b);
  return Uint8Array.from(out);
 }
-const api={createGif};
+// Input is a validated, chronologically normalised snapshot.
+function planFrames(data){
+ const calendar=data.contribution_calendar,events=data.activity.length,days=calendar?.days;
+ if(calendar&&!days?.length)throw Error("No verified calendar dates available for GIF export");
+ const count=calendar?16:Math.min(16,Math.max(8,events+1));
+ return Array.from({length:count},(_,frame)=>{
+  const fraction=frame/(count-1);
+  const options={frame,progress:calendar?events:Math.round(fraction*events)};
+  if(calendar)options.revealDate=days[Math.round(fraction*(days.length-1))].date;
+  return {options,delay:frame===count-1?1000:45};
+ });
+}
+const api={createGif,planFrames};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;
 else root.DeveloperWorldGif=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
