@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-10T17:14:59.568Z",
+  "generated_at": "2026-12-11T18:38:33.961Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -74,14 +74,6 @@
     }
   ],
   "activity": [
-    {
-      "id": "public-22435755176",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "occurred_at": "2026-12-06T10:22:23Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "count": 1
-    },
     {
       "id": "public-22435928190",
       "kind": "pr_opened",
@@ -420,15 +412,10 @@
     }
   ],
   "contribution_calendar": {
-    "from": "2025-12-11",
-    "to": "2026-12-10",
+    "from": "2025-12-12",
+    "to": "2026-12-11",
     "total_contributions": 3169,
     "days": [
-      {
-        "date": "2025-12-11",
-        "count": 0,
-        "level": "NONE"
-      },
       {
         "date": "2025-12-12",
         "count": 0,
@@ -2248,6 +2235,11 @@
         "date": "2026-12-10",
         "count": 12,
         "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-11",
+        "count": 0,
+        "level": "NONE"
       }
     ]
   },
