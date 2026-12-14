@@ -57,6 +57,15 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         timeout-minutes: 4
         run: node tests/browser-gif-smoke.cjs
+      - name: Test offline calendar GIF regression cases
+        if: matrix.os == 'ubuntu-latest'
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          DW_SAMPLE=calendar-sparse node tests/browser-gif-smoke.cjs
+          DW_SAMPLE=calendar-empty node tests/browser-gif-smoke.cjs
+          DW_SAMPLE=calendar-reference node tests/browser-gif-smoke.cjs
       - name: Upload visual smoke previews
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v7

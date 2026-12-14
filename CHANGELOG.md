@@ -2,6 +2,12 @@
 
 All notable changes will be recorded here when versioned releases begin. This repository is currently **early-access public source**, with no tagged production release.
 
+## Unreleased: GIF reliability (December 2026)
+
+- Fix calendar-driven GIF frame selection: complete official calendars always use 16 chronological frames regardless of partial REST event coverage.
+- Preserve 450 ms build-up timing, 10-second final hold and event-only adaptive exports.
+- Add offline frame-planning and Chromium sparse/empty/reference calendar regressions without publishing mock activity.
+
 ## Unreleased: standalone migration (November 2026)
 
 - Extracted Developer World from the prototype in GitHub Activity Studio into its own canonical repository.

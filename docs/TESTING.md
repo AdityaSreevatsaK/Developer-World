@@ -24,6 +24,16 @@ node tests/browser-gif-smoke.cjs
 
 This opens the **synthetic showcase** in an isolated temporary Chrome profile, checks 371 date cells, verifies the expected activity, clicks the real GIF export button, inspects the GIF89a header/size/frame count and saves a test GIF under \`exports/\`. No GitHub token.
 
+Additional offline Chromium cases (no credentials, no generated real outputs):
+
+~~~sh
+DW_SAMPLE=calendar-sparse node tests/browser-gif-smoke.cjs
+DW_SAMPLE=calendar-empty node tests/browser-gif-smoke.cjs
+DW_SAMPLE=calendar-reference node tests/browser-gif-smoke.cjs
+~~~
+
+The first two use isolated temporary mock calendars with zero REST annotations; the last reads the committed public snapshot without publishing changes. All verify 16 encoded frames, chronological reveal, 371 slots, exact final contribution totals and the 10-second final hold. Unit tests cover 0, 5, 14, 15 and 300 REST events with zero, single, sparse and dense official contribution calendars. Event-only exports preserve their adaptive 8–16 frame count. An official calendar with no known dates fails visibly rather than inventing zeros.
+
 For an authenticated, freshly collected snapshot:
 
 ~~~sh
