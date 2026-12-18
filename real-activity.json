@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-17T08:49:16.608Z",
+  "generated_at": "2026-12-18T08:43:25.071Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -63,11 +63,6 @@
       "url": "https://github.com/AdityaSreevatsaK/Suggestify-RecommendationSystems"
     },
     {
-      "full_name": "AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "name": "Taiyou-Manga-Storage-Controller",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Manga-Storage-Controller"
-    },
-    {
       "full_name": "AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
       "name": "Taiyou-Novels-Storage-Controller",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller"
@@ -104,134 +99,6 @@
     }
   ],
   "activity": [
-    {
-      "id": "public-22301405612",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "occurred_at": "2026-12-04T18:29:48Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "count": 1
-    },
-    {
-      "id": "public-22302105549",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-04T18:36:32Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22302657167",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-04T18:41:54Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22304594042",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "occurred_at": "2026-12-04T19:00:51Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22307517634",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "occurred_at": "2026-12-04T19:30:27Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "count": 1
-    },
-    {
-      "id": "public-22352525121",
-      "kind": "issue_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
-      "occurred_at": "2026-12-05T06:08:17Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22352764426",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
-      "occurred_at": "2026-12-05T06:13:31Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22354020011",
-      "kind": "pr_opened",
-      "repo_full_name": "wheelgap/wheelgap",
-      "occurred_at": "2026-12-05T06:41:36Z",
-      "url": "https://github.com/wheelgap/wheelgap",
-      "count": 1
-    },
-    {
-      "id": "public-22354052446",
-      "kind": "pr_opened",
-      "repo_full_name": "wheelgap/wheelgap",
-      "occurred_at": "2026-12-05T06:42:19Z",
-      "url": "https://github.com/wheelgap/wheelgap",
-      "count": 1
-    },
-    {
-      "id": "public-22361726710",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "occurred_at": "2026-12-05T09:28:31Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Manga-Storage-Controller",
-      "count": 1
-    },
-    {
-      "id": "public-22363568955",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-05T10:07:27Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22363571417",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
-      "occurred_at": "2026-12-05T10:07:31Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22364328346",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
-      "occurred_at": "2026-12-05T10:23:23Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22364442081",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "occurred_at": "2026-12-05T10:25:46Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22364717166",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
-      "occurred_at": "2026-12-05T10:31:42Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22366441250",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
-      "occurred_at": "2026-12-05T11:08:26Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library",
-      "count": 1
-    },
     {
       "id": "public-22367230236",
       "kind": "pr_opened",
@@ -1074,15 +941,10 @@
     }
   ],
   "contribution_calendar": {
-    "from": "2025-12-18",
-    "to": "2026-12-17",
-    "total_contributions": 5798,
+    "from": "2025-12-19",
+    "to": "2026-12-18",
+    "total_contributions": 6698,
     "days": [
-      {
-        "date": "2025-12-18",
-        "count": 0,
-        "level": "NONE"
-      },
       {
         "date": "2025-12-19",
         "count": 0,
@@ -2711,7 +2573,7 @@
       {
         "date": "2026-11-09",
         "count": 110,
-        "level": "FIRST_QUARTILE"
+        "level": "SECOND_QUARTILE"
       },
       {
         "date": "2026-11-10",
@@ -2736,42 +2598,42 @@
       {
         "date": "2026-11-14",
         "count": 274,
-        "level": "SECOND_QUARTILE"
+        "level": "FOURTH_QUARTILE"
       },
       {
         "date": "2026-11-15",
         "count": 272,
-        "level": "SECOND_QUARTILE"
+        "level": "FOURTH_QUARTILE"
       },
       {
         "date": "2026-11-16",
         "count": 248,
-        "level": "SECOND_QUARTILE"
+        "level": "THIRD_QUARTILE"
       },
       {
         "date": "2026-11-17",
         "count": 166,
-        "level": "FIRST_QUARTILE"
+        "level": "SECOND_QUARTILE"
       },
       {
         "date": "2026-11-18",
         "count": 340,
-        "level": "SECOND_QUARTILE"
+        "level": "FOURTH_QUARTILE"
       },
       {
         "date": "2026-11-19",
         "count": 191,
-        "level": "FIRST_QUARTILE"
+        "level": "THIRD_QUARTILE"
       },
       {
         "date": "2026-11-20",
         "count": 247,
-        "level": "SECOND_QUARTILE"
+        "level": "THIRD_QUARTILE"
       },
       {
         "date": "2026-11-21",
         "count": 165,
-        "level": "FIRST_QUARTILE"
+        "level": "SECOND_QUARTILE"
       },
       {
         "date": "2026-11-22",
@@ -2826,7 +2688,7 @@
       {
         "date": "2026-12-02",
         "count": 120,
-        "level": "FIRST_QUARTILE"
+        "level": "SECOND_QUARTILE"
       },
       {
         "date": "2026-12-03",
@@ -2886,7 +2748,7 @@
       {
         "date": "2026-12-14",
         "count": 520,
-        "level": "THIRD_QUARTILE"
+        "level": "FOURTH_QUARTILE"
       },
       {
         "date": "2026-12-15",
@@ -2896,11 +2758,16 @@
       {
         "date": "2026-12-16",
         "count": 225,
-        "level": "SECOND_QUARTILE"
+        "level": "THIRD_QUARTILE"
       },
       {
         "date": "2026-12-17",
-        "count": 767,
+        "count": 1374,
+        "level": "FOURTH_QUARTILE"
+      },
+      {
+        "date": "2026-12-18",
+        "count": 293,
         "level": "FOURTH_QUARTILE"
       }
     ]
