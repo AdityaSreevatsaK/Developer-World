@@ -7,9 +7,11 @@ Developer World can collect, render and publish a user's **GitHub-visible contri
 | Workflow | Trigger | Token | Writes |
 | --- | --- | --- | --- |
 | \`ci.yml\` | Pull request, push, manual | None | No repository writes; may upload ephemeral test artifacts |
-| \`refresh.yml\` | Daily schedule, manual dispatch, initial source/config push | GitHub-provided token | Only \`real-activity.json\` and \`previews/real-*\` on the default branch |
+| \`refresh.yml\` | Daily schedule, manual dispatch, matching master source/config pushes | GitHub-provided token | Only \`real-activity.json\` and \`previews/real-*\` on the default branch |
 
-**Security boundary:** CI never runs untrusted PR code with a write token. The refresh job runs only from the trusted default branch and uses the built-in \`GITHUB_TOKEN\` with \`contents: write\`.
+**Security boundary:** CI never runs untrusted PR code with a write token. The refresh job is intended for the trusted default branch and uses the built-in \`GITHUB_TOKEN\` with \`contents: write\`.
+
+**Ref safety:** push is restricted to master and the paths in refresh.yml; manual dispatch must be selected on the trusted default branch. The current YAML does not explicitly enforce a default-ref job condition and the push target is GITHUB_REF. Do not dispatch a feature branch. Enforcement is an outstanding security hardening task. A source merge can trigger refresh automatically; docs-only changes are not in its path filter.
 
 ## 1. Using a fork
 
@@ -33,7 +35,7 @@ It also requests up to 3 pages × 100 public recent REST events to decorate top 
 
 ## 3. Scheduled refreshing
 
-\`refresh.yml\` schedules a daily UTC refresh. Scheduled jobs can be delayed by GitHub and may be disabled on new forks or inactive public repositories; manual \`workflow_dispatch\` is the fallback. The workflow is intentionally not a perpetual server or a real-time subscription.
+\`refresh.yml\` schedules a daily refresh at 02:37 UTC (verify the current cron in YAML). Scheduled jobs can be delayed by GitHub and may be disabled on new forks or inactive public repositories; manual \`workflow_dispatch\` is the fallback. The workflow is intentionally not a perpetual server or a real-time subscription.
 
 Do not schedule every few minutes; this creates unnecessary commits, may hit rate limits and offers little benefit to annual calendar artwork.
 
@@ -49,7 +51,7 @@ The refresh action generates:
 - \`previews/real-village-light.svg\`
 - \`previews/real-archipelago.gif\` generated and checked through headless Chromium.
 
-It stages **only** these account-specific files. Code, tests, fixtures and other previews cannot be overwritten by a refresh.
+All automated outputs currently use Classic; browser alternative art selection does not change refresh. It stages **only** these account-specific files. Code, tests, fixtures and other previews cannot be overwritten by a refresh.
 
 ## 5. Local Windows PowerShell
 
@@ -73,7 +75,9 @@ After using the token, close the PowerShell session or run \`Remove-Item Env:GIT
 | Daily schedule did not start | Schedule disabled/delayed | Run manual workflow; GitHub schedule is best-effort |
 | Images show the wrong person | \`username\` input/variable not configured as intended | Correct username and rerun; check \`user.login\` before publishing |
 | Demo label appears in a real image | Provenance regression | Stop publishing, fix renderer and test, regenerate verified outputs |
-| REST event log is sparse | Normal REST coverage limitation | Do not invent missing events; GraphQL calendar still authoritative |
+| REST event log is sparse | Normal REST coverage limitation | Do not invent missing events; GraphQL calendar still authoritative; official GIF still requires 16 frames |
+| GIF has fewer than 16 official frames | Historical November frame-planning regression | Verify source includes PR #5 and inspect frame-planner/Chromium logs; do not relax expected frames |
+| Push rejected or diverged | Ref moved during refresh or branch policy | Inspect remote HEAD and generated diff; rerun from trusted current ref rather than force-push |
 
 ## 7. Release and fork considerations
 

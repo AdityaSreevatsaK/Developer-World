@@ -2,7 +2,7 @@
 
 ## Test policy
 
-**No external calls, tokens or paid services** in normal tests. All ordinary unit and integration checks use synthetic or controlled mock data. A separate trusted refresh job tests real GraphQL collection and generated account outputs.
+**No external calls, tokens or paid services** in normal tests. Ordinary CI uses synthetic fixtures, controlled mocks and the checked-in public reference snapshot; no live collection. A separate trusted refresh job tests real GraphQL collection and generated account outputs.
 
 ### On every change
 
@@ -32,7 +32,7 @@ DW_SAMPLE=calendar-empty node tests/browser-gif-smoke.cjs
 DW_SAMPLE=calendar-reference node tests/browser-gif-smoke.cjs
 ~~~
 
-The first two use isolated temporary mock calendars with zero REST annotations; the last reads the committed public snapshot without publishing changes. All verify 16 encoded frames, chronological reveal, 371 slots, exact final contribution totals and the 10-second final hold. Unit tests cover 0, 5, 14, 15 and 300 REST events with zero, single, sparse and dense official contribution calendars. Event-only exports preserve their adaptive 8–16 frame count. An official calendar with no known dates fails visibly rather than inventing zeros.
+The first two use isolated temporary mock calendars with zero REST annotations; the last reads the committed public snapshot without publishing changes. Chromium automation runs on Ubuntu; Windows runs Node/CLI/HTTP and SVG checks. All verify 16 encoded frames, chronological reveal, 371 slots, exact final contribution totals and the 10-second final hold. Unit tests cover 0, 5, 14, 15 and 300 REST events with zero, single, sparse and dense official contribution calendars. Event-only exports preserve their adaptive 8–16 frame count. An official calendar with no known dates fails visibly rather than inventing zeros.
 
 For an authenticated, freshly collected snapshot:
 
@@ -70,7 +70,7 @@ When adding tests, create clearly labelled synthetic fixture data or mock fetch 
 
 ## Experimental visual review (issue #3)
 
-`node tests/design-review.cjs` produces comparison sheets from the committed real and dense synthetic snapshots in both themes and worlds, at 1120, 560 and 360 px. With `CHROME_BIN` set, it also captures PNGs. The artifact contains all three art directions on identical inputs. Candidate GIFs are exercised in Chromium without writing real outputs. Classic remains the approved default. The second visual pass restores tier contrast and gives each experimental world a five-glyph legend matching its actual artwork. Inspect low versus high tiers at half-width and mobile scale; screenshots are not proof of readable text at 360 px.
+`node tests/design-review.cjs` produces comparison sheets from the committed real and dense synthetic snapshots in both themes and worlds, at 1120, 560 and 360 px. With `CHROME_BIN` set, it also captures PNGs. The artifact contains all three art directions on identical inputs (24 PNGs, 24 SVGs, 24 HTML pages when Chromium is configured); CI retention is seven days. Candidate GIFs are exercised in Chromium without writing real outputs. To reproduce, use DW_ART=atlas DW_SAMPLE=calendar-reference or DW_ART=storybook DW_LAYOUT=village DW_SAMPLE=calendar-reference with node tests/browser-gif-smoke.cjs in a POSIX shell. On PowerShell set the equivalent $env: variables and clear them after the run. DW_SAMPLE=real is reserved for Classic archipelago publication. Classic remains the approved default. The second visual pass restores tier contrast and gives each experimental world a five-glyph legend matching its actual artwork. Inspect low versus high tiers at half-width and mobile scale; screenshots are not proof of readable text at 360 px.
 
 ## Manual visual acceptance
 

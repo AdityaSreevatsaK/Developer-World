@@ -6,7 +6,7 @@
 [![Real contribution data refresh](https://github.com/AdityaSreevatsaK/Developer-World/actions/workflows/refresh.yml/badge.svg)](https://github.com/AdityaSreevatsaK/Developer-World/actions/workflows/refresh.yml)
 ![Licence: MIT](https://img.shields.io/badge/Licence-MIT-blue)
 
-> **Status: public, early-access source project.** Both worlds, GitHub contribution collection, static SVG exports and a browser-generated GIF work. The visual separation of low and high contribution days is a known design issue under improvement. There is no published npm package or production release.
+> **Status: public, early-access source project.** Both worlds, GitHub contribution collection, static SVG exports and a browser-generated GIF work. Classic has distinct contribution tiers; Atlas and Storybook are implemented local alternatives awaiting a production-default decision. There is no published npm package or production release.
 
 ## See the worlds
 
@@ -15,11 +15,11 @@
 | ![Real GitHub contributions evolving into animated miniature islands](previews/real-archipelago.gif) | ![GitHub contribution calendar as a miniature village, generated from the maintainer's real GitHub activity](previews/real-village-light.svg) |
 | [Static dark](previews/real-archipelago-dark.svg) · [Light archipelago](previews/real-archipelago-light.svg) · [Motion-free fallback](previews/real-archipelago-still.svg) | [Dark village](previews/real-village-dark.svg) |
 
-The opening GIF reveals the maintainer's actual contributions chronologically; the adjacent village view is a static SVG. Both are publicly visible snapshots of **the maintainer's account, AdityaSreevatsaK**, not data generated for visitors. **You can create a world from your own GitHub account** by following the instructions below. Generated statistics are truthful to the source's scope and collection date; they are never a live-updating page view.
+The opening GIF reveals the maintainer's actual contributions chronologically; the adjacent village is an SVG whose CSS animation may be suppressed by the viewer. Both are publicly visible snapshots of **the maintainer's account, AdityaSreevatsaK**, not data generated for visitors. **You can create a world from your own GitHub account** by following the instructions below. Generated statistics are truthful to the source's scope and collection date; they are never a live-updating page view.
 
 ## Run locally
 
-Requires **Node.js 22+** and Git. The core application has **no third-party runtime dependencies**. Modern Chromium is needed only to export animated GIFs and for the optional browser integration test.
+Requires **Node.js 22+** and Git. The core application has **no third-party runtime dependencies**. A modern browser with Canvas/SVG support can export GIFs locally; Chromium is used for browser integration tests.
 
 ~~~powershell
 git clone https://github.com/AdityaSreevatsaK/Developer-World.git
@@ -56,7 +56,7 @@ For the simplest automated experience, **fork this repository**, go to **Setting
 - **Daily GitHub counts:** \`contributionsCollection.contributionCalendar\` is the authority for total and daily **visible contributions**.
 - **Recent event decorations:** GitHub's public REST event feed supplies a partial list of named repositories and event types. It **must not** be added to the GraphQL contribution totals or presented as a full year's event history.
 - **Two distinct worlds:** Archipelago and village use exactly the same dates and data.
-- **Four visual growth tiers:** GitHub's NONE/FIRST/SECOND/THIRD/FOURTH_QUARTILE data determines intensity. Stronger silhouette separation across tiers is planned.
+- **Four visual growth tiers:** GitHub's NONE/FIRST/SECOND/THIRD/FOURTH_QUARTILE data determines intensity. Classic differentiates all five levels through shape, height and footprint; alternative styles offer further visual variation.
 - **Timeline:** The animation reveals **real recorded calendar dates**, never invented activity.
 - **Real vs demo:** Synthetic examples are always labelled. The default preview uses real data only when present. Missing real data is reported, never silently substituted with a demo.
 - **Exports:** SVG animations may be suppressed by GitHub's image proxy; provide a still SVG for accessibility. The browser can generate a standards-compatible animated GIF locally. **The completed world stays visible for 10 seconds before each GIF loop restarts**, while build-up frames advance every 450 ms. Official-calendar GIFs use 16 chronological frames independently of recent REST event coverage; event-only snapshots retain 8–16 frames.
@@ -98,16 +98,12 @@ Run `node tests/design-review.cjs` to generate offline side-by-side review pages
 
 ## Contributing
 
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), [data contract](docs/DATA_CONTRACT.md) and [security guidance](SECURITY.md). CI uses fixture data only, never a developer's token. Avoid adding mock activity to a real screenshot or implying that GitHub's recent public events are complete historical contributions.
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md), [data contract](docs/DATA_CONTRACT.md) and [security guidance](SECURITY.md). CI uses offline fixtures, controlled mocks and the committed public reference snapshot, never a developer's token or live GitHub collection. Avoid adding mock activity to a real screenshot or implying that GitHub's recent public events are complete historical contributions.
 
 **Licence:** [MIT](LICENSE). This repository is independently maintained, unaffiliated with GitHub, and uses original procedurally generated artwork.
 
 ## Roadmap
 
-1. Improve the visual difference between low and high contribution days without distorting recorded GitHub counts.
-2. Strengthen responsive readability and reduced-motion presentation.
-3. Review GitHub's image-proxy behaviour for GIF and SVG animation.
-4. Harden multi-user setup, fork safety and configuration.
-5. Prepare a versioned public release after reviews and reproducible checks.
+See [roadmap](docs/ROADMAP.md), [verified project state](docs/PROJECT_STATE.md), [project history](docs/PROJECT_HISTORY.md) and [agent handover](docs/AGENT_HANDOVER.md). Classic remains the automated default; visual acceptance, static mobile readability, refresh safety, cross-account validation and release readiness are outstanding.
 
 The original early prototype was developed in [GitHub Activity Studio](https://github.com/AdityaSreevatsaK/GitHub-Activity-Studio). **This standalone repository is now the canonical development home.** The Studio's other concepts remain independent.
