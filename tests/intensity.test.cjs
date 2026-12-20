@@ -109,6 +109,8 @@ test("experimental directions preserve all date metadata, tiers, provenance and 
   for(const art of ["atlas","storybook"]){
    const svg=world.render(data,{...opts,art});
    assert.deepEqual(metadata(svg),metadata(baseline));
+   assert.equal((svg.match(/data-art-legend="/g)||[]).length,5);
+   assert.ok(!baseline.includes("data-art-legend="));
    assert.equal(metadata(svg).length,371);
    assert.equal(svg,world.render(data,{...opts,art}));
    assert.match(svg,/animation:none!important/);

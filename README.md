@@ -64,7 +64,7 @@ For the simplest automated experience, **fork this repository**, go to **Setting
 
 ## Experimental art directions (issue #3)
 
-The preview's Art direction selector compares Classic (approved), Atlas (map-like coastlines and street elevations) and Storybook (soft landscape silhouettes and varied roofs). The default and automated publication stay Classic until visual approval. The selector applies to local SVG/GIF downloads. Uncheck **Fit full year to screen** to inspect a larger horizontally scrollable calendar without changing the exported 53×7 geometry.
+The preview's Art direction selector compares Classic (approved), Atlas (map-like coastlines and street elevations) and Storybook (soft landscape silhouettes and varied roofs). The default and automated publication stay Classic until visual approval. Experimental legends show the actual tier artwork rather than Classic colour swatches. The selector applies to local SVG/GIF downloads. Uncheck **Fit full year to screen** to inspect a larger horizontally scrollable calendar without changing the exported 53×7 geometry.
 
 Run `node tests/design-review.cjs` to generate offline side-by-side review pages under `exports/design-review/`; set `CHROME_BIN` to a Chromium executable to capture PNGs. CI includes the screenshots at 1120, 560 and 360 px using identical real and synthetic inputs.
 

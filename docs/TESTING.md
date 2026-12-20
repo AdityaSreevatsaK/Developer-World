@@ -70,7 +70,7 @@ When adding tests, create clearly labelled synthetic fixture data or mock fetch 
 
 ## Experimental visual review (issue #3)
 
-`node tests/design-review.cjs` produces comparison sheets from the committed real and dense synthetic snapshots in both themes and worlds, at 1120, 560 and 360 px. With `CHROME_BIN` set, it also captures PNGs. The artifact contains all three art directions on identical inputs. Candidate GIFs are exercised in Chromium without writing real outputs. Classic remains the approved default.
+`node tests/design-review.cjs` produces comparison sheets from the committed real and dense synthetic snapshots in both themes and worlds, at 1120, 560 and 360 px. With `CHROME_BIN` set, it also captures PNGs. The artifact contains all three art directions on identical inputs. Candidate GIFs are exercised in Chromium without writing real outputs. Classic remains the approved default. The second visual pass restores tier contrast and gives each experimental world a five-glyph legend matching its actual artwork. Inspect low versus high tiers at half-width and mobile scale; screenshots are not proof of readable text at 360 px.
 
 ## Manual visual acceptance
 

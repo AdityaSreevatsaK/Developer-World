@@ -229,7 +229,8 @@ function alternativeTile(x,y,level,count,arch,p,art,date){
  let out='<g transform="translate('+x+' '+y+')" class="dw-intensity dw-tier-'+level+'" data-art-style="'+art+'" data-art-level="'+level+'" data-art-detail="'+detail+'" data-silhouette="'+names[level]+'" aria-hidden="true">';
  if(arch){
   // Overhead coastline, sand rim and nested terrain; no rectangular land plots.
-  out+=rect(0,0,15,16,atlas?p.sea:p.water);
+  out+=rect(0,0,15,16,level===4?p.wave:level===3?p.water:atlas?p.sea:p.water);
+  if(level===4)out+=path("M0 0h4v1H1v3H0Z M11 0h4v4h-1V1h-3Z M0 12h1v3h3v1H0Z M14 12h1v4h-4v-1h3Z",p.gold);
   const coast=[
    "",
    ["M5 10l2-3 4 1 1 3-4 2Z","M4 11l3-3 4 2-1 2-4 1Z","M6 8l5 1 1 3-6 1-2-2Z"][variant],
@@ -246,19 +247,21 @@ function alternativeTile(x,y,level,count,arch,p,art,date){
   if(level===3){
    out+=path("M3 5l5-2 4 4-1 5-6 1-3-3Z",p.grass2);
    out+=atlas?rect(5,5,5,5,p.wall)+path("M5 5h5v2H5Z",p.roof):path("M4 6l4-3 4 3v5H4Z",p.wall)+path("M4 6l4-3 4 3Z",p.roof);
-   out+=line("M10 11h4v3",p.shade,1.5);
+   out+=line("M10 11h4v3",p.shade,1.5)+line("M3 13h6",p.grass,1.3);
   }
   if(level===4){
    out+=path("M3 4l6-2 4 4-1 6-7 1-3-4Z",p.grass2);
    out+=atlas?path("M3 5h9v7H3Z M5 3h5v2H5Z",p.wall)+path("M4 6h7v5H4Z",p.roof)+rect(6,7,3,3,p.gold):path("M4 6l4-4 4 4v6H4Z",p.wall)+path("M4 6l4-4 4 4Z",p.roof)+rect(7,7,2,4,p.shade);
-   out+=line("M11 12h3v3M2 3h2",p.shade,1.5)+circle(12,3,1.3,p.gold);
+   out+=line("M11 12h3v3M2 3h2",p.shade,1.5)+circle(12,3,1.3,p.gold)+line("M3 14h8",p.gold,1.8);
   }
   if(detail>=1&&level>=3)out+=circle(3,10,.9,p.gold);
   if(detail>=2&&level===4)out+=circle(10,10,.9,p.gold);
   if(detail>=3&&level===4)out+=line("M2 13h2",p.wall,1.2);
  }else{
   // Street-facing side elevation; strong baseline, roof profiles and civic mass.
-  out+=rect(0,0,15,16,atlas?p.dim:p.grass2)+rect(0,13,15,3,p.sand);
+  // Low tiers remain muted; wider street frontage and brighter civic plots mark growth.
+  const plot=level===4?p.gold:level===3?p.grass2:level===2?(atlas?p.dim:p.grass):p.dim;
+  out+=rect(0,0,15,16,plot)+rect(0,13,15,3,level===1?p.path:p.sand);
   if(level===1){
    out+=path("M5 12v-2l2-3 2 3v2Z",p.grass)+line("M2 14h11",p.shade,1);
   }
@@ -276,6 +279,7 @@ function alternativeTile(x,y,level,count,arch,p,art,date){
    out+=rect(1,5,13,8,p.wall);
    out+=path(atlas?"M1 5V3h3V1h7v2h3v2Z":"M1 5l3-3 3 3 1-4 2 4 2-3 2 3Z",p.roof);
    out+=rect(5,3,5,10,p.wall)+path("M4 3l3.5-3L11 3Z",p.roof);
+   out+=line("M1 15h13",p.shade,1.6);
    out+=path("M2 7h2v3H2Z M11 7h2v3h-2Z M6 10h3v3H6Z",p.shade)+circle(7.5,5,1.4,p.gold);
   }
   if(detail>=1&&level>=3)out+=rect(3,11,2,1,p.gold);
@@ -349,7 +353,13 @@ function calendarRender(raw,options={}){
  out.push(textAt(740,76,grid.hasOfficialCalendar?"GITHUB CONTRIBUTION LEVEL":"RECORDED UNITS",8,palette.muted,800));
  for(const [i,label] of (grid.hasOfficialCalendar?["0","Q1","Q2","Q3","Q4"]:["0","1–2","3–5","6–9","10+"]).entries()){
   const lx=(grid.hasOfficialCalendar?847:834)+i*(grid.hasOfficialCalendar?48:51),shade=(arch?[palette.sea,palette.sea,palette.wave,palette.grass,palette.gold]:[palette.dim,palette.dim,palette.grass,palette.grass2,palette.gold])[i];
-  out.push(rect(lx,67,10,10,shade,2,`stroke="${i===4?palette.gold:palette.stroke}" stroke-width="${i===4?1.8:.7}"`));
+  if(art==="classic")out.push(rect(lx,67,10,10,shade,2,`stroke="${i===4?palette.gold:palette.stroke}" stroke-width="${i===4?1.8:.7}"`));
+  else {
+   // Real art samples, not the unrelated Classic colour swatches. Keep legend metadata
+   // outside the date grid and mark the purely illustrative glyphs as decorative.
+   const sample=alternativeTile(0,0,i,[0,1,4,8,24][i],arch,palette,art,"legend-"+i);
+   out.push('<g transform="translate('+lx+' 65) scale(.72)" aria-hidden="true" data-art-legend="'+i+'">'+sample+'</g>');
+  }
   out.push(textAt(lx+13,76,label,8,palette.muted,600));
  }
  const landmarkByDate=new Map();
