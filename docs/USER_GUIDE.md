@@ -7,7 +7,7 @@ Developer World turns a verified GitHub-visible 365-day contribution calendar in
 - Windows, macOS or Linux
 - Git
 - Node.js 22 or later
-- A browser for the preview; Chrome/Chromium only for GIF export/testing
+- A modern browser with Canvas/SVG support for local GIF export; Chromium is the tested automation browser
 - A GitHub token for **collecting new data**, not for offline rendering
 
 ## 1. Clone and open
@@ -56,14 +56,16 @@ node export.cjs --input real-activity.json --layout village --theme light --stil
 node export.cjs --input fixtures/demo-activity.json --out exports --progress 4
 ~~~
 
-The CLI exports deterministic self-contained SVGs. It does not require network access and does not currently render GIFs itself.
+The CLI exports deterministic self-contained Classic SVGs (no --art option). It does not require network access and does not currently render GIFs itself.
 
 Use the browser's **Download animated GIF** button for an on-demand GIF, or allow the trusted GitHub Actions refresh workflow to create one using headless Chromium. The completed scene is held for **10 seconds** on every loop, allowing viewers to read the final world instead of watching it immediately reset to an empty chart.
 
 ## 4. Controls
 
 - **World:** Archipelago or Village.
+- **Art direction:** Classic (default), Atlas or Storybook (experimental alternatives). Applies to browser downloads; CLI and automated refresh remain Classic.
 - **Palette:** Daybreak or Moonlit.
+- **Fit full year to screen:** Uncheck for enlarged horizontal scrolling; static exports retain the full-year geometry.
 - **Activity dataset:** Real public GitHub snapshot, clearly synthetic sparse demo, synthetic dense art showcase, or user-uploaded compatible JSON.
 - **Timeline:** For real snapshots, reveals historic *calendar days* chronologically. For demo event logs, reveals recorded events.
 - **Inspect date:** Click a grid tile or use the UTC date selector; recent public event details are not guaranteed for every day.
@@ -96,6 +98,6 @@ See [AUTOMATION.md](AUTOMATION.md). Fork the project, enable GitHub Actions, con
 
 **GIF export fails:** Use a current Chromium-derived browser, ensure Canvas supports SVG rasterisation and try a static SVG fallback.
 
-**Two different counts look similar:** This is a known visual-intensity issue on the roadmap, not a collector error. The exact daily counts remain available in the day inspector and JSON.
+**Two different counts look similar:** GitHub assigns quartiles, not unique silhouettes per count. Exact counts remain in the day inspector and JSON. Try alternative art, enlarge the calendar or inspect the current visual roadmap; static mobile text remains limited.
 
 **I cannot push from a fork's workflow:** Check **Settings → Actions → General** for workflow token permission; see automation documentation.

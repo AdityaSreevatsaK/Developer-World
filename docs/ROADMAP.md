@@ -1,61 +1,24 @@
-# Product roadmap and development decisions
+# Product roadmap
 
-## Vision
+See [vision/history](PROJECT_HISTORY.md) and [verified checkpoint](PROJECT_STATE.md). Recheck current issues, PRs and code before acting.
 
-A distinctive open-source alternative to generic GitHub statistic cards. Users can enter a GitHub username, fetch authentic GitHub-visible contribution counts, choose an original miniature world and embed a genuinely animated or still wide result into a profile README.
+## Completed baseline
 
-## Current working baseline
+Classic tier separation (issue #1/PR #2), 10-second final GIF hold (PR #4), calendar-driven GIF reliability (PR #5), Atlas/Storybook local alternatives, fit/scroll, selected-style downloads and comparison tooling (PR #6). Do not repeat completed fixes absent regression.
 
-- GitHub 53×7 UTC grid, archipelago and village.
-- Original procedural SVG scenery, dark/light palettes and a motion-free SVG.
-- GraphQL contribution calendar as the source for real daily totals and quartile levels.
-- Partial recent public REST events for repository markers and optional motifs.
-- Local HTML preview with timeline/date inspection, JSON upload, SVG and GIF exports.
-- Headless Chromium real-account GIF generation.
-- Windows and Ubuntu test support; Node 22+, no runtime npm dependencies.
-- Public, standalone codebase with reusable account configuration and GitHub Actions refresh.
+## P1: acceptance and hardening
 
-**Do not confuse a public repository with a completed production release.**
+- [Issue #3](https://github.com/AdityaSreevatsaK/Developer-World/issues/3): choose production art direction after full/half/mobile and non-colour review. Atlas was preferred, but promotion requires owner decision. Align renderer/UI/CLI/publisher/refresh and tests if approved, regenerate real assets via trusted workflow, retain alternatives.
+- Improve static mobile/profile readability beyond interactive zoom; verify actual GitHub proxy SVG/GIF/still rendering, keyboard and screen-reader behaviour. Preserve 371-slot annual geometry.
+- Enforce default-ref-only manual refresh in YAML; verify permissions, identity, concurrency and recovery. Keep scoped generated writes.
+- Validate second public account/fork end to end, partial coverage, auth/branch policy and failure guidance.
 
-## P0: visual intensity (user-reported)
+## P2: contributor and release readiness
 
-The primary open issue is that days with low versus high contribution counts look too alike. The solution should be an unmistakable progression of silhouette and mass, not only a slight colour change:
+- Refresh stale labelled synthetic previews where needed; improve onboarding and document platform limits.
+- Consider CLI art selection, automated village/candidate GIF variants and reusable Action only with product approval.
+- Complete [release checklist](RELEASE_CHECKLIST.md), security/licence review and reproducibility. Decide separately on stable tag, Marketplace/npm distribution and profile installation.
 
-| GitHub tier | Archipelago direction | Village direction |
-| --- | --- | --- |
-| NONE | Empty water with small quiet texture | Empty undeveloped plot |
-| FIRST_QUARTILE | Deliberately tiny sandbar/sprout | Small garden or shed |
-| SECOND_QUARTILE | Compact island, vegetation and low shelter | Single cottage |
-| THIRD_QUARTILE | Large developed island + workshop/dock | Multi-storey workshop or row of buildings |
-| FOURTH_QUARTILE | Tower/banner/major development, strong light and multi-object structure | Civic-sized hall or tower with distinct footprint |
+## Out of scope
 
-Use exact real-day counts only for subtle **within-tier** detail. The official contribution quartiles remain the main ranking: never assert that a certain number is universally level 4 for every account. Validate at approximately 50% displayed width and with non-colour cues.
-
-## P1: public user experience
-
-- Readable first-run tutorial, clear real vs synthetic source choice.
-- Helpful messages for unset tokens, invalid usernames, inaccessible GraphQL or incomplete coverage.
-- Cross-account fork test and no hard-coded maintainer identity in logic.
-- Viewport/contrast, keyboard controls, larger device/browser matrix and reduced-motion GIF pairing.
-- Optional user-friendly CLI wrapper or composite Action if real demand exists.
-
-## P2: release engineering
-
-- Full security review and provenance audit.
-- GitHub README image proxy verification for SVG/GIF.
-- Consistent versioning, change notes, release checklist, checksum or reproducibility note.
-- Action permissions, schedule and API rate limit robustness.
-- Decide whether to distribute GitHub Action and/or npm CLI; neither is currently published.
-
-## Deliberately out of scope
-
-- Paid API services, hosted accounts, login system or database.
-- Guessing complete year-long repository events from REST activity pagination.
-- AI-generated invented achievements or productivity scores.
-- Collecting private repository names or logs without explicit review.
-- Other GitHub Activity Studio concepts.
-- Automatically editing a user's personal GitHub profile README.
-
-## Review process
-
-Propose focused PRs with before/after screenshots at real profile scale, provenance notes, tests run and a backout plan. Keep low/high visual contrast changes separate from GraphQL collector changes to simplify debugging and acceptance.
+Paid APIs, hosted login/database, fabricated activity or productivity scores, treating REST as annual history, private repo names, unrelated concepts and automatic profile changes.

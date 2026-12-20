@@ -48,7 +48,7 @@ This contract is shared by CLI export, browser preview, deterministic rendering 
 }
 ~~~
 
-This is a **schema illustration**, not a claim that two days are enough for publication. The production collector refuses incomplete calendars (fewer than 300 valid days). The renderer can accept partially covered calendars but must mark the uncovered days as unknown.
+This is a **schema illustration**, not a claim that two days are enough for publication. The production collector refuses incomplete calendars (fewer than 300 valid days). The renderer can accept partially covered or empty calendars but marks uncovered non-future days unknown. Publisher also rejects fewer than 300 dates. An empty official date list cannot export a GIF; a nonempty all-zero calendar can. Schema validity and source labels alone do not authenticate a local upload.
 
 ## Required fields and validation
 
@@ -58,15 +58,15 @@ This is a **schema illustration**, not a claim that two days are enough for publ
 | \`source\` | \`"demo"\` or \`"github"\` | Provenance |
 | \`generated_at\` | ISO 8601 UTC timestamp | All events after this instant are excluded |
 | \`user.login\` | string | Account identity; validated strictly in the collector |
-| \`user.url\` | HTTPS GitHub URL | Public provenance |
+| \`user.url\` | Optional HTTPS URL | Collector supplies GitHub profile; renderer sanitises non-HTTPS/invalid values |
 | \`repositories[]\` | up to 500 repo descriptors | Partial named repository sample |
-| \`activity[]\` | up to 20,000 events | Recent or fixture event log, never a complete GitHub calendar |
+| \`activity[]\` | required array, up to 20,000 events (may be empty) | Recent or fixture event log, never a complete GitHub calendar |
 | \`contribution_calendar\` | optional on \`github\` only | Authoritative date counts and GitHub levels |
 | \`coverage\` | optional metadata | Data collection limitations |
 
 Each \`repositories[]\` object has a unique \`full_name\` in \`owner/name\` form. \`name\`, \`url\`, \`language\`, \`stars\` are optional metadata; do not invent values.
 
-Each \`activity[]\` entry has \`id\`, \`kind\`, \`repo_full_name\`, \`occurred_at\`, \`count\`, optional \`url\`. IDs must be unique; duplicates are discarded. \`count\` is a strictly positive integer. Allowed kinds:
+Each \`activity[]\` entry has \`id\`, \`kind\`, \`repo_full_name\`, \`occurred_at\`, \`count\`, optional \`url\`. Duplicate IDs are discarded after the first occurrence. Renderer accepts bounded strings for repo names/login; collector enforces GitHub login syntax. URLs are sanitised and event URLs/stars are not retained in the normalised renderer model. \`count\` is a strictly positive integer. Allowed kinds:
 
 - \`commit\`
 - \`pr_opened\`
@@ -83,7 +83,7 @@ A public push event may represent multiple commits. A merged PR is distinguished
 1. **GraphQL:** \`contributionsCollection.contributionCalendar\` is authoritative for GitHub-visible daily totals and quartile levels.
 2. **Public REST:** \`/users/:login/events/public\` is limited in pagination and recency; event details may be absent for substantial periods and repositories. Never fill the calendar with fake zeros based on it.
 3. **Visibility:** private contributions not visible to the authenticated workflow are absent. The calendar is accurate for **GitHub-visible** data in that context, not guaranteed to contain every private action.
-4. **Dates:** the output grid has 53 full Sunday-to-Saturday weeks (371 cells); the GraphQL collector requests approximately 365 days. 0–6 earlier dates may therefore be **unknown**. Current-week future cells are also muted.
+4. **Dates:** the output grid has 53 full Sunday-to-Saturday weeks (371 cells); the GraphQL collector requests approximately 365 days. Some earlier dates may be **unknown**; larger gaps are possible with partial calendars. Current-week future cells are also muted.
 5. **Timeline:** \`revealDate\` is a purely visual cutoff, not a change in collected data.
 6. **Repository landmarks:** at most five repositories based on *recent recorded event* units receive labelled motifs. They are not a ranking of all repos that contributed to the GitHub GraphQL totals.
 7. **Raw files:** \`real-activity.json\` can expose an account login, publicly visible repository names, event dates and counts. Treat it as public output and check it before publishing.

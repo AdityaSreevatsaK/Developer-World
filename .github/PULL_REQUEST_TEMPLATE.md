@@ -2,6 +2,10 @@
 
 Explain the user-visible change and why it matters.
 
+## Current state / evidence
+
+Base and head SHA, relevant previous PR/issue, current implementation and tests. Distinguish experimental, implemented and pending work; note any source merge that triggers real refresh.
+
 ## Scope
 
 Files/behaviour modified, and anything intentionally out of scope.

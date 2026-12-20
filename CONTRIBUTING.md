@@ -23,7 +23,7 @@ Visit http://127.0.0.1:8787. For SVG exports run \`npm run export\`. To test Chr
 
 ## How to contribute
 
-1. Search open Issues for duplicates, existing design discussion or decisions.
+1. Inspect current branch/status, recent changes, open PRs and issues for duplicates and prior decisions. AI agents must follow the live-state preflight in AGENTS.md.
 2. For significant architecture/API changes, file a short proposal first. For focused fixes, a PR is fine.
 3. Fork and branch with a descriptive name such as \`fix/intensity-contrast\` or \`docs/fork-setup\`.
 4. Keep PRs focused and include tests or screenshots that prove the change.
@@ -35,7 +35,7 @@ Visit http://127.0.0.1:8787. For SVG exports run \`npm run export\`. To test Chr
 
 Artwork is **original and procedurally generated**. Maintain the recognisable contribution grid in both layouts. Every visible structure must map to real source-backed daily counts or be clearly non-data atmospheric decoration. Provide comparison images at full resolution and approximately 50% GitHub profile width, across dark/light and both layouts. Respect reduced motion and non-colour differentiation of levels.
 
-**Open issue:** Low and high contributions currently look too similar. Improving meaningful silhouette contrast is a priority. Do not add decorative objects that imply events that never happened.
+**Visual status:** Classic tier separation was implemented in PR #2; alternatives in PR #6. Issue #3 tracks further differentiation and acceptance. Check [current state](docs/PROJECT_STATE.md) before proposing changes. Do not add decorative objects that imply events that never happened.
 
 ## Data correctness
 
@@ -60,7 +60,7 @@ All new source and generated artwork should be original or have clear licence do
 - Security changes: regression test for the vulnerable input or endpoint.
 - Documentation: validate all paths/commands from a clean root checkout.
 
-CI must remain fixture-only for untrusted PRs; do not request write tokens for external contributors.
+CI must remain offline (fixtures, mocks and committed public reference only) for untrusted PRs; do not request write tokens for external contributors.
 
 ## PR checklist
 

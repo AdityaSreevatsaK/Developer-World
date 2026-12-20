@@ -1,6 +1,6 @@
 # Release readiness checklist
 
-Developer World is **public early-access source**, not yet a production-tagged release. Use this checklist before deciding to tag a version, publish npm packages, distribute a GitHub Action or install it on a public profile.
+Developer World is **public early-access source**, not yet a production-tagged release. Use this checklist before deciding to tag a version, publish npm packages, distribute a GitHub Action or install it on a public profile. Unchecked entries are release-time gates, not proof that features are missing; consult [PROJECT_STATE](PROJECT_STATE.md) and re-verify current source.
 
 ## Technical health
 
@@ -11,6 +11,8 @@ Developer World is **public early-access source**, not yet a production-tagged r
 - [ ] GitHub account is configurable on the command line and in a fork's GitHub Actions variable.
 - [ ] Refresh can safely write only the expected snapshot and generated files.
 - [ ] Scheduled workflow does not recurse, leak credentials or modify other repositories.
+- [ ] Manual refresh enforces trusted default ref; verify YAML guard, not just operator guidance.
+- [ ] Default art direction explicitly approved and consistent across preview, CLI, publisher and refresh.
 - [ ] No npm runtime dependency needs an unreviewed licence or security exception.
 
 ## Visual quality

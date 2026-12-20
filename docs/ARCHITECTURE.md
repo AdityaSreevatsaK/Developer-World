@@ -38,7 +38,7 @@ Everything beyond the collector is offline. The HTML preview reads local JSON se
 
 \`source="github"\` with \`contribution_calendar\`: absolute GitHub-visible daily integer counts plus quartile level. These daily values drive tile intensity. \`activity[]\` is optional and is **not** a source for full contribution totals.
 
-\`source="github"\` without \`contribution_calendar\`: historical event-log-only compatibility mode. All unobserved dates remain explicitly unverified.
+\`source="github"\` without \`contribution_calendar\`: historical event-log-only compatibility mode. Unobserved dates are not proof of zero GitHub contributions. Event-only mode labels recorded units; official unknown flags are only used for missing official calendar days.
 
 The schema and validation rules live in [DATA_CONTRACT.md](DATA_CONTRACT.md).
 
@@ -58,13 +58,13 @@ The renderer rejects malformed inputs, normalises repository and event arrays, s
 
 **Village:** the same date geometry forms miniature plots whose built environment becomes a denser street/cottage/tower arrangement. It is an independent view, not just a recolour of the islands.
 
-**Known design debt:** small, medium and large contributions currently share silhouettes too closely. Prioritise count legibility, strong shapes and brightness separation at profile scale.
+Classic is the approved default, with five distinct tiers per world. The renderer also accepts art: classic, atlas or storybook; Atlas uses irregular overhead coastlines and structured side elevations, Storybook softer shapes and roof profiles. Both experimental variants retain tier metadata, date-hash determinism and matched illustrative legends. Browser selection applies to preview and downloads, including GIF. Generic CLI and real publisher omit art and therefore use Classic. No CLI --art flag exists. The fit/scroll control enlarges the local view without altering exported dimensions. Static mobile readability and owner selection remain open.
 
 ## GIF pipeline
 
 Official calendar exports sample 16 chronological date frames independently of optional REST annotations. Event-only exports retain the adaptive 8–16 frame count. Each intermediate frame is 450 ms and the last is 10 seconds. An empty date list is unavailable data, not a verified zero-contribution calendar. The exporter captures one snapshot for the entire asynchronous operation.
 
-Browser event -> deterministic SVG frames -> \`Image\` of SVG Blob -> Canvas rasterisation (896×280) -> \`gif.js\` GIF89a encoder (RGB332 palette + LZW) -> local file download. No external fonts, scripts or service. This pipeline requires a graphical browser; Node CLI exports SVG. The trusted refresh workflow can run Chromium to produce a real GIF and commit it.
+Browser event -> deterministic SVG frames -> \`Image\` of SVG Blob -> Canvas rasterisation (896×280) -> \`gif.js\` GIF89a encoder (RGB332 palette + LZW) -> local file download. No external fonts, scripts or service. This pipeline requires browser Canvas/SVG support (headless Chromium is tested); Node CLI exports SVG. The trusted refresh workflow can run Chromium to produce a real GIF and commit it.
 
 ## HTTP boundary
 
@@ -74,8 +74,8 @@ It is a **developer preview**, not a multi-user production application or genera
 
 ## CI and scheduled update separation
 
-- **CI workflow:** every supported unit, CLI, local HTTP, output, and fake-data browser test. No GitHub token. Run on Windows and Linux.
-- **Real refresh workflow:** authenticated GitHub GraphQL/REST, snapshot validation, SVG output, Chromium GIF, and scoped commit of only public data/assets. Explicit \`contents: write\`. Runs on the default branch, supports schedule and manual dispatch.
+- **CI workflow:** offline unit, CLI, local HTTP, SVG and browser tests using fixtures, controlled mocks and the committed public reference. No collection credentials. Windows/Ubuntu Node 22; Chromium tests on Ubuntu only.
+- **Real refresh workflow:** authenticated GitHub GraphQL/REST, snapshot validation, SVG output, Chromium GIF, and scoped commit of only public data/assets. Explicit \`contents: write\`. Master source-path pushes, daily schedule and manual dispatch; operators must select the trusted default ref. Current YAML lacks a default-ref job guard; see project state.
 
 A contributor PR must never run the real refresh workflow in a privileged context.
 
