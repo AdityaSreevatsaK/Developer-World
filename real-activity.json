@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-20T08:13:44.683Z",
+  "generated_at": "2026-12-20T08:42:36.596Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -73,11 +73,6 @@
       "url": "https://github.com/AdityaSreevatsaK/Suggestify-RecommendationSystems"
     },
     {
-      "full_name": "AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "name": "Taiyou-Novels-Storage-Controller",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller"
-    },
-    {
       "full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
       "name": "Taiyous-Anime-Library",
       "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library"
@@ -109,94 +104,6 @@
     }
   ],
   "activity": [
-    {
-      "id": "public-22468297407",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "occurred_at": "2026-12-06T20:08:26Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "count": 1
-    },
-    {
-      "id": "public-22468570345",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "occurred_at": "2026-12-06T20:12:58Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "count": 1
-    },
-    {
-      "id": "public-22468703756",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "occurred_at": "2026-12-06T20:15:12Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "count": 1
-    },
-    {
-      "id": "public-22468875482",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "occurred_at": "2026-12-06T20:18:07Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "count": 1
-    },
-    {
-      "id": "public-22506028021",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "occurred_at": "2026-12-07T06:10:27Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Novels-Storage-Controller",
-      "count": 1
-    },
-    {
-      "id": "public-22551553855",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-07T14:15:56Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22639053463",
-      "kind": "pr_opened",
-      "repo_full_name": "wheelgap/wheelgap",
-      "occurred_at": "2026-12-08T04:56:33Z",
-      "url": "https://github.com/wheelgap/wheelgap",
-      "count": 1
-    },
-    {
-      "id": "public-22784592767",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
-      "occurred_at": "2026-12-09T06:17:10Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22784997187",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-09T06:22:08Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22785136226",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
-      "occurred_at": "2026-12-09T06:23:52Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
-      "count": 1
-    },
-    {
-      "id": "public-22785149118",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "occurred_at": "2026-12-09T06:24:01Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "count": 1
-    },
     {
       "id": "public-22787138966",
       "kind": "pr_opened",
@@ -972,12 +879,108 @@
       "occurred_at": "2026-12-20T08:13:36Z",
       "url": "https://github.com/AdityaSreevatsaK/GitHub-Constellation",
       "count": 1
+    },
+    {
+      "id": "public-24134743664",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Open-Source-Metro",
+      "occurred_at": "2026-12-20T08:14:05Z",
+      "url": "https://github.com/AdityaSreevatsaK/Open-Source-Metro",
+      "count": 1
+    },
+    {
+      "id": "public-24134743679",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Agent-Swarm",
+      "occurred_at": "2026-12-20T08:14:05Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Agent-Swarm",
+      "count": 1
+    },
+    {
+      "id": "public-24134816667",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T08:15:35Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24134857534",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Code-Factory",
+      "occurred_at": "2026-12-20T08:16:26Z",
+      "url": "https://github.com/AdityaSreevatsaK/Code-Factory",
+      "count": 1
+    },
+    {
+      "id": "public-24134918647",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Developer-World",
+      "occurred_at": "2026-12-20T08:17:43Z",
+      "url": "https://github.com/AdityaSreevatsaK/Developer-World",
+      "count": 1
+    },
+    {
+      "id": "public-24134983172",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T08:19:03Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24135051378",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Open-Source-Metro",
+      "occurred_at": "2026-12-20T08:20:28Z",
+      "url": "https://github.com/AdityaSreevatsaK/Open-Source-Metro",
+      "count": 1
+    },
+    {
+      "id": "public-24135192227",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/GitHub-Agent-Swarm",
+      "occurred_at": "2026-12-20T08:23:20Z",
+      "url": "https://github.com/AdityaSreevatsaK/GitHub-Agent-Swarm",
+      "count": 1
+    },
+    {
+      "id": "public-24135274365",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Code-Factory",
+      "occurred_at": "2026-12-20T08:25:02Z",
+      "url": "https://github.com/AdityaSreevatsaK/Code-Factory",
+      "count": 1
+    },
+    {
+      "id": "public-24135334399",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T08:26:18Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24135339637",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-20T08:26:24Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
+      "count": 1
+    },
+    {
+      "id": "public-24135499463",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T08:29:45Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
     }
   ],
   "contribution_calendar": {
     "from": "2025-12-21",
     "to": "2026-12-20",
-    "total_contributions": 7944,
+    "total_contributions": 8026,
     "days": [
       {
         "date": "2025-12-21",
@@ -2801,7 +2804,7 @@
       },
       {
         "date": "2026-12-20",
-        "count": 473,
+        "count": 555,
         "level": "FOURTH_QUARTILE"
       }
     ]
