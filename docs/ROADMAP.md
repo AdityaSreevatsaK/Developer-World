@@ -10,7 +10,7 @@ Classic tier separation (issue #1/PR #2), 10-second final GIF hold (PR #4), cale
 
 - [Issue #3](https://github.com/AdityaSreevatsaK/Developer-World/issues/3): choose production art direction after full/half/mobile and non-colour review. Atlas was preferred, but promotion requires owner decision. Align renderer/UI/CLI/publisher/refresh and tests if approved, regenerate real assets via trusted workflow, retain alternatives.
 - Improve static mobile/profile readability beyond interactive zoom; verify actual GitHub proxy SVG/GIF/still rendering, keyboard and screen-reader behaviour. Preserve 371-slot annual geometry.
-- Enforce default-ref-only manual refresh in YAML; verify permissions, identity, concurrency and recovery. Keep scoped generated writes.
+- Verify default-ref guard and job-scoped permissions introduced by housekeeping, identity, concurrency and recovery; keep scoped generated writes. Maintain [Actions housekeeping](ACTIONS_HOUSEKEEPING.md).
 - Validate second public account/fork end to end, partial coverage, auth/branch policy and failure guidance.
 
 ## P2: contributor and release readiness

@@ -2,6 +2,12 @@
 
 All notable changes will be recorded here when versioned releases begin. This repository is currently **early-access public source**, with no tagged production release.
 
+## Unreleased: Actions housekeeping (20 December 2026)
+
+- One-day selected routine preview artefacts, seven-day failure diagnostics, no successful master-push upload, full review sheets only on relevant PRs or manual CI.
+- Preserve core tests, both OS checks, all GIF cases and serial trusted refresh; cancel superseded PR attempts and disable unnecessary package-manager caching.
+- Restrict refresh job to default ref with job-scoped contents write, bounded job timeouts, and ongoing zero-cost housekeeping guidance.
+
 ## Unreleased: visual exploration (20 December 2026)
 
 - PR #6: Classic, Atlas and Storybook selector, original alternative artwork and matching legends, fit/scroll, selected-style local SVG/GIF downloads.

@@ -75,7 +75,7 @@ It is a **developer preview**, not a multi-user production application or genera
 ## CI and scheduled update separation
 
 - **CI workflow:** offline unit, CLI, local HTTP, SVG and browser tests using fixtures, controlled mocks and the committed public reference. No collection credentials. Windows/Ubuntu Node 22; Chromium tests on Ubuntu only.
-- **Real refresh workflow:** authenticated GitHub GraphQL/REST, snapshot validation, SVG output, Chromium GIF, and scoped commit of only public data/assets. Explicit \`contents: write\`. Master source-path pushes, daily schedule and manual dispatch; operators must select the trusted default ref. Current YAML lacks a default-ref job guard; see project state.
+- **Real refresh workflow:** authenticated GitHub GraphQL/REST, snapshot validation, SVG output, Chromium GIF, and scoped commit of only public data/assets. Explicit \`contents: write\`. Master source-path pushes, daily schedule and manual dispatch; operators must select the trusted default ref. The job explicitly checks the repository default ref and grants write permission only at job level; see project state for verification status.
 
 A contributor PR must never run the real refresh workflow in a privileged context.
 
