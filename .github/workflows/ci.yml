@@ -109,6 +109,7 @@ jobs:
           test -n "$CHROME_BIN"
           node tests/design-review.cjs
       - name: Upload routine visual previews
+        continue-on-error: true # Optional evidence; quota failures must not mask test results.
         if: matrix.os == 'ubuntu-latest' && github.event_name != 'push'
         uses: actions/upload-artifact@v7
         with:
@@ -120,6 +121,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
       - name: Preserve failure diagnostics
+        continue-on-error: true
         if: failure() && matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v7
         with:

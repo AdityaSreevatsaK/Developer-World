@@ -14,7 +14,7 @@ Use standard hosted runners for this public repository; no purchases, paid runne
 | Dependency cache | Disabled explicitly; no runtime dependencies |
 | Repository-level logs/retention | Verify settings separately; do not claim changed by YAML |
 
-CI keeps both matrix jobs, SVG/provenance checks, two browser screenshots and all six browser GIF cases. Full comparison screenshots are intentionally skipped on docs-only PRs and master pushes; run manual CI or local design-review for a fresh set. PR concurrency cancels stale attempts; master verification is not cancelled. Refresh remains daily/manual/source-triggered, serial, validated and default-ref-only. Job timeouts bound abandoned work. No destructive cleanup workflow or elevated cleanup token.
+CI keeps both matrix jobs, SVG/provenance checks, two browser screenshots and all six browser GIF cases. Full comparison screenshots are intentionally skipped on docs-only PRs and master pushes; run manual CI or local design-review for a fresh set. PR concurrency cancels stale attempts; master verification is not cancelled. Refresh remains daily/manual/source-triggered, serial, validated and default-ref-only. Job timeouts bound abandoned work. Optional upload failures do not fail otherwise successful CI; inspect step outcomes and regenerate missing review evidence locally or via manual CI when capacity permits. Required assertions remain fatal. A quota failure is not a successful upload. No destructive cleanup workflow or elevated cleanup token.
 
 ## 20 December 2026 audit (before changes)
 
