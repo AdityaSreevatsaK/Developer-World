@@ -66,6 +66,21 @@ jobs:
           DW_SAMPLE=calendar-sparse node tests/browser-gif-smoke.cjs
           DW_SAMPLE=calendar-empty node tests/browser-gif-smoke.cjs
           DW_SAMPLE=calendar-reference node tests/browser-gif-smoke.cjs
+      - name: Test candidate GIF exports
+        if: matrix.os == 'ubuntu-latest'
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          DW_ART=atlas DW_SAMPLE=calendar-reference node tests/browser-gif-smoke.cjs
+          DW_ART=storybook DW_LAYOUT=village DW_SAMPLE=calendar-reference node tests/browser-gif-smoke.cjs
+      - name: Generate same-snapshot visual review sheets
+        if: matrix.os == 'ubuntu-latest'
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          export CHROME_BIN=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)
+          test -n "$CHROME_BIN"
+          node tests/design-review.cjs
       - name: Upload visual smoke previews
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v7
@@ -75,5 +90,6 @@ jobs:
             screenshots/*.png
             exports/*.svg
             exports/*.gif
+            exports/design-review/
           if-no-files-found: error
           retention-days: 7
