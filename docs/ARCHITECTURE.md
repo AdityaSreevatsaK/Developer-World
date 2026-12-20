@@ -62,6 +62,8 @@ The renderer rejects malformed inputs, normalises repository and event arrays, s
 
 ## GIF pipeline
 
+Official calendar exports sample 16 chronological date frames independently of optional REST annotations. Event-only exports retain the adaptive 8–16 frame count. Each intermediate frame is 450 ms and the last is 10 seconds. An empty date list is unavailable data, not a verified zero-contribution calendar. The exporter captures one snapshot for the entire asynchronous operation.
+
 Browser event -> deterministic SVG frames -> \`Image\` of SVG Blob -> Canvas rasterisation (896×280) -> \`gif.js\` GIF89a encoder (RGB332 palette + LZW) -> local file download. No external fonts, scripts or service. This pipeline requires a graphical browser; Node CLI exports SVG. The trusted refresh workflow can run Chromium to produce a real GIF and commit it.
 
 ## HTTP boundary

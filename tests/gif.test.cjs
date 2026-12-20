@@ -1,6 +1,7 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict");
-const {createGif}=require("../gif.js");
+const {createGif,planFrames}=require("../gif.js");
+const world=require("../renderer.js");
 
 function solid(width,height,r,g,b){
  const data=new Uint8ClampedArray(width*height*4);
@@ -135,4 +136,44 @@ test("per-frame GIF delays reject missing entries, excess entries and invalid va
   assert.throws(()=>createGif([frame,frame],2,2,invalid),/Invalid GIF delay/);
  }
  assert.deepEqual(readGif(createGif([frame,frame],2,2,70)).delays,[70,70],"scalar callers remain compatible");
+});
+
+test("official GIF timeline is independent of optional REST annotations",()=>{
+ const start=Date.parse("2025-11-18T00:00:00Z");
+ for(const pattern of ["empty","single","dense","sparse"]){
+  const days=Array.from({length:365},(_,i)=>{
+   const count=pattern==="empty"?0:pattern==="single"?(i===364?3:0):pattern==="dense"?i%4+1:i%17===0?2:0;
+   return {date:new Date(start+i*86400000).toISOString().slice(0,10),count,level:["NONE","FIRST_QUARTILE","SECOND_QUARTILE","THIRD_QUARTILE","FOURTH_QUARTILE"][count]};
+  });
+  const total=days.reduce((sum,d)=>sum+d.count,0);
+  for(const eventCount of [0,5,14,15,300]){
+   // Test-only mock GraphQL/REST data, never published as real activity.
+   const raw={schema_version:"1",source:"github",generated_at:"2026-11-17T08:00:00Z",user:{login:"test-calendar-only"},repositories:[{full_name:"test-calendar-only/repo"}],activity:Array.from({length:eventCount},(_,i)=>({id:"mock-"+i,kind:"commit",repo_full_name:"test-calendar-only/repo",occurred_at:"2026-11-17T00:00:00Z",count:1})),contribution_calendar:{from:days[0].date,to:days.at(-1).date,total_contributions:total,days}};
+   const before=JSON.stringify(raw),plan=planFrames(world.normalise(raw));
+   assert.equal(plan.length,16);
+   assert.deepEqual(plan.map(p=>p.delay),[...Array(15).fill(45),1000]);
+   assert.deepEqual(plan.map(p=>p.options.revealDate),Array.from({length:16},(_,i)=>days[Math.round(i*364/15)].date));
+   assert.ok(plan.every(p=>p.options.progress===eventCount));
+   const final=world.render(raw,{...plan.at(-1).options,animated:false});
+   assert.equal((final.match(/data-date=/g)||[]).length,371);
+   assert.equal([...final.matchAll(/data-units="([0-9]+)"/g)].reduce((s,m)=>s+Number(m[1]),0),total);
+   assert.match(final,/REAL GITHUB CONTRIBUTIONS/);
+   assert.equal(JSON.stringify(raw),before);
+  }
+ }
+});
+test("event-only frame selection remains backwards compatible",()=>{
+ for(const [events,expected] of [[0,8],[5,8],[10,11],[14,15],[15,16],[300,16]]){
+  const plan=planFrames({activity:Array(events)});
+  assert.equal(plan.length,expected);
+  assert.equal(plan[0].options.progress,0);
+  assert.equal(plan.at(-1).options.progress,events);
+  assert.ok(plan.every((p,i)=>p.options.revealDate===undefined&&p.delay===(i===expected-1?1000:45)));
+ }
+});
+test("unavailable calendar dates differ from a known zero-contribution calendar",()=>{
+ assert.throws(()=>planFrames({activity:[],contribution_calendar:{days:[]}}),/No verified calendar dates/);
+ const plan=planFrames({activity:[],contribution_calendar:{days:[{date:"2026-11-17",count:0,level:"NONE"}]}});
+ assert.equal(plan.length,16);
+ assert.ok(plan.every(p=>p.options.revealDate==="2026-11-17"));
 });
