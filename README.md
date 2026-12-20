@@ -62,6 +62,12 @@ For the simplest automated experience, **fork this repository**, go to **Setting
 - **Exports:** SVG animations may be suppressed by GitHub's image proxy; provide a still SVG for accessibility. The browser can generate a standards-compatible animated GIF locally. **The completed world stays visible for 10 seconds before each GIF loop restarts**, while build-up frames advance every 450 ms. Official-calendar GIFs use 16 chronological frames independently of recent REST event coverage; event-only snapshots retain 8–16 frames.
 - **Privacy:** Publishing previews and \`real-activity.json\` makes the collected public account metadata visible in your repository. Inspect it before committing to a fork.
 
+## Experimental art directions (issue #3)
+
+The preview's Art direction selector compares Classic (approved), Atlas (map-like coastlines and street elevations) and Storybook (soft landscape silhouettes and varied roofs). The default and automated publication stay Classic until visual approval. The selector applies to local SVG/GIF downloads. Uncheck **Fit full year to screen** to inspect a larger horizontally scrollable calendar without changing the exported 53×7 geometry.
+
+Run `node tests/design-review.cjs` to generate offline side-by-side review pages under `exports/design-review/`; set `CHROME_BIN` to a Chromium executable to capture PNGs. CI includes the screenshots at 1120, 560 and 360 px using identical real and synthetic inputs.
+
 ## Quick commands
 
 | Command | Purpose |

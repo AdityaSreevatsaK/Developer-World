@@ -19,6 +19,7 @@ button{cursor:pointer}button:hover{background:#405d70}button:focus-visible,selec
 select{min-width:155px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .primary{background:#ddb182;border-color:#ddb182;color:#273040;font-weight:700}.primary:hover{background:#f0c899}
 .scene{padding:20px;background:#223951}.scene svg{display:block;width:100%;max-width:1120px;height:auto;margin:auto;border-radius:12px;box-shadow:0 12px 32px #0003}
+.zoom-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 21px;background:#223951;color:#c4d7d4;font-size:12px}.zoom-controls label{display:flex;align-items:center;text-transform:none;letter-spacing:0}.scene{overflow-x:auto}.scene:focus-visible{outline:3px solid #f3c789;outline-offset:-3px}.scene.enlarged svg{min-width:1120px;margin:0}
 .timeline{border-top:1px solid #425a70;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:17px 22px}
 .timeline input{flex:1;accent-color:#ebbd83;min-width:110px}.timeline output{font-size:12px;color:#d0dfdc;font-variant-numeric:tabular-nums}
 .details{margin:18px 0;display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.box{padding:23px}
@@ -42,12 +43,14 @@ select{min-width:155px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:
 <section class="panel" aria-label="Interactive Developer World preview">
 <div class="controls">
 <label for="layout">World<select id="layout"><option value="archipelago">The Isles of Code · Archipelago</option><option value="village">The Little Buildtown · Village</option></select></label>
+<label for="art">Art direction<select id="art"><option value="classic">Classic (approved)</option><option value="atlas">Atlas (experimental)</option><option value="storybook">Storybook (experimental)</option></select></label>
 <label for="theme">Palette<select id="theme"><option value="dark">Moonlit</option><option value="light">Daybreak</option></select></label>
 <label for="sample">Activity dataset<select id="sample"><option value="real">Real GitHub contribution snapshot</option><option value="shared">Shared synthetic fixture (10 days)</option><option value="showcase">Synthetic world showcase (212 days)</option><option value="custom" disabled>Local upload</option></select></label>
 <label for="file">Input JSON<input id="file" type="file" accept=".json,application/json"></label>
 <div class="actions"><button id="motion" aria-pressed="true">Pause motion</button><button id="still">Download still</button><button id="save">Download SVG</button><button id="gif" class="primary">Download animated GIF</button></div>
 </div>
-<div id="scene" class="scene" aria-label="53-week activity calendar, decorated as a miniature world"></div><p class="hint" style="margin:0;padding:0 22px 12px;background:#223951">53 chronological week columns × 7 weekday rows. Click a day or use the UTC date picker to inspect recorded events. The date controls work on mobile. For real data, coloured cells are actual GitHub-visible daily contributions. Recent public events only decorate those cells. Unavailable dates remain muted.</p>
+<div class="zoom-controls"><label for="fit"><input id="fit" type="checkbox" checked> Fit full year to screen</label><span>Uncheck to scroll the calendar at a larger scale.</span></div>
+<div id="scene" class="scene" tabindex="0" role="region" aria-label="53-week activity calendar, decorated as a miniature world; scroll horizontally when enlarged"></div><p class="hint" style="margin:0;padding:0 22px 12px;background:#223951">53 chronological week columns × 7 weekday rows. Click a day or use the UTC date picker to inspect recorded events. The date controls work on mobile. For real data, coloured cells are actual GitHub-visible daily contributions. Recent public events only decorate those cells. Unavailable dates remain muted.</p>
 <div class="timeline"><button id="play" type="button">▶ Play events</button><label for="progress">Timeline</label><input id="progress" type="range" min="0" max="0" value="0" step="1"><output id="counter" for="progress">0 of 0 events</output></div>
 <section class="day-panel" aria-label="Inspect one calendar date">
 <div class="day-head"><div><strong id="day-heading">Inspect a day</strong><p id="day-summary">Select a calendar tile to inspect recorded source events.</p></div>
@@ -78,7 +81,7 @@ function render(){
  if(!source)return;
  try{
  var progress=Number(el("progress").value),days=normal.contribution_calendar?.days;
- var opts={layout:el("layout").value,theme:el("theme").value,progress:days?normal.activity.length:progress,animated:animated};
+ var opts={layout:el("layout").value,theme:el("theme").value,art:el("art").value,progress:days?normal.activity.length:progress,animated:animated};
  if(days?.length)opts.revealDate=days[Math.min(progress,days.length-1)].date;
  var f=DeveloperWorld.statsFor(normal,opts.progress),calendar=DeveloperWorld.calendarFor(normal,opts.progress);
  if(!selectedDate)selectedDate=calendar.cells.filter(function(c){return c.units>0;}).slice(-1)[0]?.date||calendar.asof;
@@ -143,17 +146,17 @@ function load(value){
 function save(moving){
  if(!source)return;
  var step=Number(el("progress").value),days=normal.contribution_calendar?.days;
- var options={layout:el("layout").value,theme:el("theme").value,progress:days?normal.activity.length:step,animated:moving};
+ var options={layout:el("layout").value,theme:el("theme").value,art:el("art").value,progress:days?normal.activity.length:step,animated:moving};
  if(days?.length)options.revealDate=days[Math.min(step,days.length-1)].date;
  var svg=DeveloperWorld.render(source,options);
  var url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
- var a=document.createElement("a");a.href=url;a.download="developer-world-"+el("layout").value+"-"+el("theme").value+(moving?"":"-still")+".svg";
+ var a=document.createElement("a");a.href=url;a.download="developer-world-"+el("layout").value+"-"+el("theme").value+(el("art").value==="classic"?"":"-"+el("art").value)+(moving?"":"-still")+".svg";
  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
 }
 async function exportGif(){
  if(!source)return;
  stop();var button=el("gif");button.disabled=true;
- var layout=el("layout").value,theme=el("theme").value;
+ var layout=el("layout").value,theme=el("theme").value,art=el("art").value;
  // Freeze the selected snapshot for the entire asynchronous export.
  var exportSource=source,exportNormal=normal;
  var width=896,height=280;
@@ -163,7 +166,7 @@ async function exportGif(){
   if(!context)throw Error("Canvas 2D unavailable");
   var plan=DeveloperWorldGif.planFrames(exportNormal),count=plan.length,frames=[];
   for(var i=0;i<count;i++){
-   var options={layout:layout,theme:theme,animated:false,...plan[i].options};
+   var options={layout:layout,theme:theme,art:art,animated:false,...plan[i].options};
    var svg=DeveloperWorld.render(exportSource,options);
    var url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
    try{
@@ -183,13 +186,14 @@ async function exportGif(){
   var download=URL.createObjectURL(new Blob([gif],{type:"image/gif"}));
   var link=document.createElement("a");
   link.href=download;
-  link.download="developer-world-"+layout+"-"+theme+(exportNormal.source==="demo"?"-demo":"")+".gif";
+  link.download="developer-world-"+layout+"-"+theme+(art==="classic"?"":"-"+art)+(exportNormal.source==="demo"?"-demo":"")+".gif";
   document.body.appendChild(link);link.click();link.remove();
   setTimeout(function(){URL.revokeObjectURL(download);},5000);
   el("status").textContent="GIF created ("+Math.round(gif.length/1024)+" KiB). Generated only from the supplied snapshot.";
  }catch(err){el("status").textContent="GIF export failed: "+err.message;}
  finally{button.disabled=false;}
 }
+el("art").addEventListener("change",render);el("fit").addEventListener("change",function(){el("scene").classList.toggle("enlarged",!el("fit").checked);});
 el("layout").addEventListener("change",render);el("theme").addEventListener("change",render);
 el("scene").addEventListener("click",function(event){var tile=event.target.closest?.("[data-date]");if(tile)chooseDate(tile.getAttribute("data-date"));});
 el("day-date").addEventListener("change",function(){chooseDate(el("day-date").value);});
@@ -231,6 +235,7 @@ el("file").addEventListener("change",async function(){
 });
 // Query parameters are strictly allowlisted; no remote data URLs are accepted.
 var params=new URLSearchParams(window.location.search);
+if(["classic","atlas","storybook"].includes(params.get("art")))el("art").value=params.get("art");
 if(["archipelago","village"].includes(params.get("layout")))el("layout").value=params.get("layout");
 if(["dark","light"].includes(params.get("theme")))el("theme").value=params.get("theme");
 var selectedPreset=["real","showcase","shared"].includes(params.get("sample"))?params.get("sample"):"real";

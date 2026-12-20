@@ -80,7 +80,9 @@ function cdp(url){
 }
 async function main(){
  const profile=fs.mkdtempSync(path.join(os.tmpdir(),"dw-browser-"));
- const mode=process.env.DW_SAMPLE||"showcase";
+ const mode=process.env.DW_SAMPLE||"showcase",art=process.env.DW_ART||"classic",layout=process.env.DW_LAYOUT||"archipelago";
+ if(!["classic","atlas","storybook"].includes(art)||!["archipelago","village"].includes(layout))throw Error("Invalid test art or layout");
+ if(mode==="real"&&(art!=="classic"||layout!=="archipelago"))throw Error("Live publication uses the approved baseline only");
  const mock=["calendar-sparse","calendar-empty"].includes(mode),reference=mode==="calendar-reference";
  let server=null,chrome=null,connection=null,expectedTotal=null;
  try{
@@ -104,7 +106,7 @@ async function main(){
   server=createServer(root);
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
   const port=server.address().port;
-  const url="http://127.0.0.1:"+port+"/?sample="+preset+"&layout=archipelago&theme=dark";
+  const url="http://127.0.0.1:"+port+"/?sample="+preset+"&layout="+layout+"&theme=dark&art="+art;
   chrome=spawn(chromeExecutable(),[
    "--headless=new","--no-sandbox","--disable-gpu","--disable-dev-shm-usage",
    "--disable-extensions","--no-first-run","--no-default-browser-check",
@@ -135,7 +137,10 @@ async function main(){
    const info=await evaluate('({dates:document.querySelectorAll("svg [data-date]").length,sample:document.querySelector("#sample")?.value,layout:document.querySelector("#layout")?.value,status:document.querySelector("#status")?.textContent})');
    return info?.dates===371&&info.status?.includes(preset==="real"?"REAL GITHUB CONTRIBUTIONS":"212 dates")?info:null;
   },"GitHub contribution calendar DOM",30000);
-  if(ready.sample!==preset||ready.layout!=="archipelago")throw Error("Incorrect browser preset: "+JSON.stringify(ready));
+  if(ready.sample!==preset||ready.layout!==layout)throw Error("Incorrect browser preset: "+JSON.stringify(ready));
+  const direction=await evaluate('document.querySelector("#art").value');
+  if(direction!==art)throw Error("Art direction not selected");
+  if(art!=="classic"&&!await evaluate('document.querySelector("[data-art-style='+art+']")!==null'))throw Error("Experimental art not rendered");
   await evaluate('(() => {window.__gifSmoke=null;window.__frameTrace=[];const render=window.DeveloperWorld.render;window.DeveloperWorld.render=function(raw,opts){const svg=render.apply(this,arguments);if(Number.isInteger(opts?.frame)){window.__frameTrace.push({date:opts.revealDate,slots:(svg.match(/data-date=/g)||[]).length,total:[...svg.matchAll(/data-units="([0-9]+)"/g)].reduce((s,m)=>s+Number(m[1]),0)});}return svg;};const original=window.DeveloperWorldGif.createGif;window.DeveloperWorldGif.createGif=function(frames,width,height,delay){const bytes=original.apply(this,arguments);window.__gifSmoke={magic:Array.from(bytes.slice(0,6),b=>String.fromCharCode(b)).join(""),size:bytes.length,frames:frames.length,width,height,delay};window.__gifSmokeBytes=bytes;return bytes;};document.querySelector("#gif").click();return true;})()');
   const gif=await until(async()=>{
    const info=await evaluate('({data:window.__gifSmoke,status:document.querySelector("#status")?.textContent,busy:document.querySelector("#gif")?.disabled})');
@@ -157,7 +162,7 @@ async function main(){
   if(delays.length!==16||delays.slice(0,-1).some(n=>n!==45)||delays.at(-1)!==1000)
    throw Error("Completed-world GIF hold is not ten seconds: "+JSON.stringify(delays));
   console.log("Verified animated GIF timing:",JSON.stringify(delays),"centiseconds");
-  if(mock||reference){
+  if(mock||reference||art!=="classic"){
    console.log("Offline calendar browser regression passed:",mode,JSON.stringify(gif),"no output published");
   }else{
    const output=path.resolve(__dirname,"../"+(mode==="real"?"previews/real-archipelago.gif":"exports/archipelago-showcase.gif"));

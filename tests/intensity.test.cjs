@@ -99,3 +99,23 @@ test("synthetic source remains labelled and retains its historical stage mapping
   assert.equal((svg.match(/data-date="/g)||[]).length,371);
  }
 });
+
+test("experimental directions preserve all date metadata, tiers, provenance and size",()=>{
+ const datasets=[verifiedSample(),demo,JSON.parse(fs.readFileSync(path.join(__dirname,"../showcase-activity.json"),"utf8")),JSON.parse(fs.readFileSync(path.join(__dirname,"../real-activity.json"),"utf8")),{...demo,repositories:[],activity:[]}];
+ const metadata=svg=>[...svg.matchAll(/data-date="[^"]+" data-level="[0-4]" data-units="[0-9]+"/g)].map(m=>m[0]);
+ for(const data of datasets)for(const layout of ["archipelago","village"])for(const theme of ["dark","light"]){
+  const opts={layout,theme,animated:false},baseline=world.render(data,opts);
+  assert.equal(baseline,world.render(data,{...opts,art:"classic"}));
+  for(const art of ["atlas","storybook"]){
+   const svg=world.render(data,{...opts,art});
+   assert.deepEqual(metadata(svg),metadata(baseline));
+   assert.equal(metadata(svg).length,371);
+   assert.equal(svg,world.render(data,{...opts,art}));
+   assert.match(svg,/animation:none!important/);
+   assert.ok(Buffer.byteLength(svg)<=Math.max(350000,Buffer.byteLength(baseline)*1.1),"candidate size regression");
+   if(/data-art-level="[1-4]"/.test(baseline)){assert.match(svg,new RegExp('data-art-style="'+art+'"'));assert.notEqual(svg,baseline);}
+   for(const marker of ["REAL GITHUB CONTRIBUTIONS","SYNTHETIC DEMO"])assert.equal(svg.includes(marker),baseline.includes(marker));
+  }
+ }
+ assert.throws(()=>world.render(demo,{art:"bad"}),/Invalid art direction/);
+});
