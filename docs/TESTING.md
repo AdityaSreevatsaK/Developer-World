@@ -44,7 +44,7 @@ Use this only in a trusted local/refresh context. The test expects a valid real 
 
 ### GitHub Actions
 
-\`ci.yml\` tests on Windows and Ubuntu with Node 22, exports eight sample SVGs and verifies content/provenance. Ubuntu additionally captures actual browser screenshots and runs the GIF browser smoke, uploading the generated outputs as short-lived artifacts.
+\`ci.yml\` tests on Windows and Ubuntu with Node 22, exports eight sample SVGs and verifies content/provenance. Ubuntu additionally captures actual browser screenshots and runs all existing GIF browser cases. Successful PR/manual runs upload selected PNG/GIF evidence for one day; successful master push checks do not upload reproducible previews. Failure diagnostics are retained seven days. See [Actions housekeeping](ACTIONS_HOUSEKEEPING.md).
 
 \`refresh.yml\` validates the real source and reruns the real-browser GIF smoke on the protected default branch, then commits only generated public data/images.
 
@@ -70,7 +70,7 @@ When adding tests, create clearly labelled synthetic fixture data or mock fetch 
 
 ## Experimental visual review (issue #3)
 
-`node tests/design-review.cjs` produces comparison sheets from the committed real and dense synthetic snapshots in both themes and worlds, at 1120, 560 and 360 px. With `CHROME_BIN` set, it also captures PNGs. The artifact contains all three art directions on identical inputs (24 PNGs, 24 SVGs, 24 HTML pages when Chromium is configured); CI retention is seven days. Candidate GIFs are exercised in Chromium without writing real outputs. To reproduce, use DW_ART=atlas DW_SAMPLE=calendar-reference or DW_ART=storybook DW_LAYOUT=village DW_SAMPLE=calendar-reference with node tests/browser-gif-smoke.cjs in a POSIX shell. On PowerShell set the equivalent $env: variables and clear them after the run. DW_SAMPLE=real is reserved for Classic archipelago publication. Classic remains the approved default. The second visual pass restores tier contrast and gives each experimental world a five-glyph legend matching its actual artwork. Inspect low versus high tiers at half-width and mobile scale; screenshots are not proof of readable text at 360 px.
+`node tests/design-review.cjs` produces comparison sheets from the committed real and dense synthetic snapshots in both themes and worlds, at 1120, 560 and 360 px. With `CHROME_BIN` set, it also captures PNGs. Full 24-sheet Chromium capture runs on relevant visual/code/test PRs and manual CI dispatch. Local generation includes 24 SVGs and 24 HTML pages; CI uploads PNG comparison sheets only (one day), not duplicate SVG/HTML. Master pushes and docs-only PRs retain core tests, two screenshots and all browser GIF checks but skip full comparison generation. Candidate GIFs are exercised in Chromium without writing real outputs. To reproduce, use DW_ART=atlas DW_SAMPLE=calendar-reference or DW_ART=storybook DW_LAYOUT=village DW_SAMPLE=calendar-reference with node tests/browser-gif-smoke.cjs in a POSIX shell. On PowerShell set the equivalent $env: variables and clear them after the run. DW_SAMPLE=real is reserved for Classic archipelago publication. Classic remains the approved default. The second visual pass restores tier contrast and gives each experimental world a five-glyph legend matching its actual artwork. Inspect low versus high tiers at half-width and mobile scale; screenshots are not proof of readable text at 360 px.
 
 ## Manual visual acceptance
 

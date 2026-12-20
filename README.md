@@ -104,6 +104,6 @@ Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [
 
 ## Roadmap
 
-See [roadmap](docs/ROADMAP.md), [verified project state](docs/PROJECT_STATE.md), [project history](docs/PROJECT_HISTORY.md) and [agent handover](docs/AGENT_HANDOVER.md). Classic remains the automated default; visual acceptance, static mobile readability, refresh safety, cross-account validation and release readiness are outstanding.
+See [Actions housekeeping](docs/ACTIONS_HOUSEKEEPING.md), [roadmap](docs/ROADMAP.md), [verified project state](docs/PROJECT_STATE.md), [project history](docs/PROJECT_HISTORY.md) and [agent handover](docs/AGENT_HANDOVER.md). Classic remains the automated default; visual acceptance, static mobile readability, refresh safety, cross-account validation and release readiness are outstanding.
 
 The original early prototype was developed in [GitHub Activity Studio](https://github.com/AdityaSreevatsaK/GitHub-Activity-Studio). **This standalone repository is now the canonical development home.** The Studio's other concepts remain independent.

@@ -25,11 +25,15 @@
 | Hosted app, profile installation, reusable Action, stable release | Not implemented or not verified | separate product decisions |
 | Studio prototype | Superseded | Studio PR #2 closed |
 
+## Housekeeping checkpoint (20 December 2026)
+
+PR #7 merged as `8f0ea1a` after [CI 50606806365](https://github.com/AdityaSreevatsaK/Developer-World/actions/runs/50606806365). Actions audit observed 54 historical runs, two active workflows, six stored preview artefacts and no declared dependency cache; cache inventory and repository-level retention were inaccessible. The housekeeping candidate preserves both workflows/checks and replaces routine 7-day bundles with 1-day selected previews and 7-day failure diagnostics. See [Actions housekeeping](ACTIONS_HOUSEKEEPING.md) for audit counts, deletion limitations and policies. Candidate CI and post-merge refresh must be verified independently.
+
 ## Known gaps
 
 - Issue #3 remains open. Atlas preferred in prior review; owner authorised merge of alternatives, not default change. Classic remains default.
 - CI uses offline fixtures, controlled mocks **and committed real public reference data**, not live collection. Refresh success does not guarantee future API/schedule success.
-- Current refresh push trigger targets master; manual dispatch lacks an explicit default-ref job guard and pushes to GITHUB_REF. Use trusted default ref only; add enforcement in a separate security-focused PR. No non-default dispatch was tested.
+- Housekeeping candidate adds an explicit default-ref job guard and job-scoped write permission to refresh. Validate post-merge refresh and review guard behaviour before considering operational hardening fully verified; no non-default dispatch was attempted.
 - Collector/publisher require at least 300 dates, not necessarily complete 365-day coverage. Local JSON source labels are not independent authentication.
 - Checked-in synthetic previews are historical examples; real refresh does not regenerate them. Generate fresh same-input comparisons with review tooling.
 - Static mobile readability, proxy verification, second-account validation and release gates remain. See [ROADMAP](ROADMAP.md).

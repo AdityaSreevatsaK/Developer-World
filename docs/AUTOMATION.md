@@ -11,7 +11,7 @@ Developer World can collect, render and publish a user's **GitHub-visible contri
 
 **Security boundary:** CI never runs untrusted PR code with a write token. The refresh job is intended for the trusted default branch and uses the built-in \`GITHUB_TOKEN\` with \`contents: write\`.
 
-**Ref safety:** push is restricted to master and the paths in refresh.yml; manual dispatch must be selected on the trusted default branch. The current YAML does not explicitly enforce a default-ref job condition and the push target is GITHUB_REF. Do not dispatch a feature branch. Enforcement is an outstanding security hardening task. A source merge can trigger refresh automatically; docs-only changes are not in its path filter.
+**Ref safety:** push is restricted to master and the paths in refresh.yml. The refresh job checks that github.ref equals the repository's default branch ref before granting job-level contents write; select the trusted default branch for manual dispatch. A source/workflow merge can trigger refresh automatically; docs-only changes are not in its path filter. See [Actions housekeeping](ACTIONS_HOUSEKEEPING.md) for retention, concurrency and audit policy.
 
 ## 1. Using a fork
 

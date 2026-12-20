@@ -22,7 +22,7 @@ For ordinary bugs and visual defects, use public GitHub Issues.
 
 **Untrusted data:** Repository/user names, event titles, JSON snapshots and dates must be validated. XML/SVG text is escaped; external URLs are allowlisted; executable HTML scripts in SVG must never be accepted.
 
-**GitHub Actions:** Public contributor PRs must execute tests with read-only contents permissions and no elevated tokens. Only the trusted refresh workflow should write generated assets; run it on the default ref. Current manual dispatch lacks an explicit default-ref job guard (see [project state](docs/PROJECT_STATE.md)); do not dispatch from feature refs. It must commit specific, reviewed paths, not arbitrary third-party code or secret files.
+**GitHub Actions:** Public contributor PRs must execute tests with read-only contents permissions and no elevated tokens. Only the trusted refresh workflow should write generated assets; run it on the default ref. Refresh checks the repository default ref at job level (see [project state](docs/PROJECT_STATE.md)); do not dispatch from feature refs. It must commit specific, reviewed paths, not arbitrary third-party code or secret files.
 
 **Code and dependency supply chain:** Node 22+, no production npm dependencies. Pin or review GitHub Actions before changing versions, and do not introduce unreviewed remote scripts, sprites or fonts. Any new dependency must include a security, licence and CI impact assessment.
 
