@@ -1,17 +1,12 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-20T09:34:21.507Z",
+  "generated_at": "2026-12-21T09:36:08.126Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
   },
   "repositories": [
-    {
-      "full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
-      "name": "AdityaSreevatsaK",
-      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK"
-    },
     {
       "full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
       "name": "agent-engineering-accelerator",
@@ -76,201 +71,14 @@
       "full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
       "name": "Taiyous-Novel-Library",
       "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library"
+    },
+    {
+      "full_name": "AdityaSreevatsaK/Workplace-Wellness-Reminder",
+      "name": "Workplace-Wellness-Reminder",
+      "url": "https://github.com/AdityaSreevatsaK/Workplace-Wellness-Reminder"
     }
   ],
   "activity": [
-    {
-      "id": "public-23205358540",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
-      "occurred_at": "2026-12-12T10:34:15Z",
-      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK",
-      "count": 1
-    },
-    {
-      "id": "public-23206338824",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
-      "occurred_at": "2026-12-12T10:54:04Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator",
-      "count": 1
-    },
-    {
-      "id": "public-23206354909",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
-      "occurred_at": "2026-12-12T10:54:24Z",
-      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK",
-      "count": 1
-    },
-    {
-      "id": "public-23206379546",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
-      "occurred_at": "2026-12-12T10:54:54Z",
-      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit",
-      "count": 1
-    },
-    {
-      "id": "public-23231415260",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
-      "occurred_at": "2026-12-12T18:16:10Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator",
-      "count": 1
-    },
-    {
-      "id": "public-23231478135",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
-      "occurred_at": "2026-12-12T18:17:12Z",
-      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit",
-      "count": 1
-    },
-    {
-      "id": "public-23231970847",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-12T18:25:22Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23232749771",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-12T18:38:28Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23233263754",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
-      "occurred_at": "2026-12-12T18:47:10Z",
-      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit",
-      "count": 1
-    },
-    {
-      "id": "public-23233698784",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
-      "occurred_at": "2026-12-12T18:54:38Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator",
-      "count": 1
-    },
-    {
-      "id": "public-23234157618",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
-      "occurred_at": "2026-12-12T19:02:29Z",
-      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit",
-      "count": 1
-    },
-    {
-      "id": "public-23234598122",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-12T19:10:02Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23235376428",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-12T19:23:20Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23235732535",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
-      "occurred_at": "2026-12-12T19:29:31Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator",
-      "count": 1
-    },
-    {
-      "id": "public-23288881687",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-13T13:00:02Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23304331626",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "occurred_at": "2026-12-13T17:14:18Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23307023575",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
-      "occurred_at": "2026-12-13T17:58:32Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23308894499",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "occurred_at": "2026-12-13T18:29:00Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23309217532",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
-      "occurred_at": "2026-12-13T18:34:11Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23309430258",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
-      "occurred_at": "2026-12-13T18:37:41Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23381519602",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "occurred_at": "2026-12-14T10:59:45Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23382198968",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-14T11:06:20Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23383624902",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
-      "occurred_at": "2026-12-14T11:19:56Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
-      "count": 1
-    },
-    {
-      "id": "public-23383695157",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
-      "occurred_at": "2026-12-14T11:20:38Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
-      "count": 1
-    },
     {
       "id": "public-23385530575",
       "kind": "pr_opened",
@@ -934,18 +742,221 @@
       "occurred_at": "2026-12-20T09:33:17Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
       "count": 1
+    },
+    {
+      "id": "public-24139087666",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-20T09:40:40Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
+      "count": 1
+    },
+    {
+      "id": "public-24140410670",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Workplace-Wellness-Reminder",
+      "occurred_at": "2026-12-20T10:06:40Z",
+      "url": "https://github.com/AdityaSreevatsaK/Workplace-Wellness-Reminder",
+      "count": 1
+    },
+    {
+      "id": "public-24140470188",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Movies-TV-Library",
+      "occurred_at": "2026-12-20T10:07:48Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Movies-TV-Library",
+      "count": 1
+    },
+    {
+      "id": "public-24140511312",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "occurred_at": "2026-12-20T10:08:36Z",
+      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit",
+      "count": 1
+    },
+    {
+      "id": "public-24140601380",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Anime-Library",
+      "occurred_at": "2026-12-20T10:10:21Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Anime-Library",
+      "count": 1
+    },
+    {
+      "id": "public-24140629597",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agent-engineering-accelerator",
+      "occurred_at": "2026-12-20T10:10:53Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-engineering-accelerator",
+      "count": 1
+    },
+    {
+      "id": "public-24140644384",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Manga-Library",
+      "occurred_at": "2026-12-20T10:11:10Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Manga-Library",
+      "count": 1
+    },
+    {
+      "id": "public-24143598158",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T11:07:34Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24153569644",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T14:06:42Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24153603988",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T14:07:17Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24158568216",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T15:28:54Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24158938376",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T15:34:51Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24159021250",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T15:36:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24166734174",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Taiyous-Novel-Library",
+      "occurred_at": "2026-12-20T17:42:18Z",
+      "url": "https://github.com/AdityaSreevatsaK/Taiyous-Novel-Library",
+      "count": 1
+    },
+    {
+      "id": "public-24168411104",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T18:09:56Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24168450895",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T18:10:37Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24169158859",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T18:22:11Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24174290439",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T19:48:19Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24174365582",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T19:49:37Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24174931924",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-20T19:59:22Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24211984392",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-21T05:51:07Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24213041292",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-21T06:05:05Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24222553229",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-21T07:57:41Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24223513372",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-21T08:08:17Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24224068901",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-21T08:14:09Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24224278682",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-21T08:16:20Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
     }
   ],
   "contribution_calendar": {
-    "from": "2025-12-21",
-    "to": "2026-12-20",
-    "total_contributions": 8150,
+    "from": "2025-12-22",
+    "to": "2026-12-21",
+    "total_contributions": 8551,
     "days": [
-      {
-        "date": "2025-12-21",
-        "count": 0,
-        "level": "NONE"
-      },
       {
         "date": "2025-12-22",
         "count": 0,
@@ -2604,12 +2615,12 @@
       {
         "date": "2026-11-18",
         "count": 340,
-        "level": "THIRD_QUARTILE"
+        "level": "SECOND_QUARTILE"
       },
       {
         "date": "2026-11-19",
         "count": 191,
-        "level": "SECOND_QUARTILE"
+        "level": "FIRST_QUARTILE"
       },
       {
         "date": "2026-11-20",
@@ -2734,7 +2745,7 @@
       {
         "date": "2026-12-14",
         "count": 523,
-        "level": "FOURTH_QUARTILE"
+        "level": "THIRD_QUARTILE"
       },
       {
         "date": "2026-12-15",
@@ -2754,7 +2765,7 @@
       {
         "date": "2026-12-18",
         "count": 577,
-        "level": "FOURTH_QUARTILE"
+        "level": "THIRD_QUARTILE"
       },
       {
         "date": "2026-12-19",
@@ -2763,8 +2774,13 @@
       },
       {
         "date": "2026-12-20",
-        "count": 679,
+        "count": 865,
         "level": "FOURTH_QUARTILE"
+      },
+      {
+        "date": "2026-12-21",
+        "count": 215,
+        "level": "FIRST_QUARTILE"
       }
     ]
   },
