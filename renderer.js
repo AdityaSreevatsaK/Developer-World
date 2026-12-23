@@ -130,10 +130,22 @@ function calendarFor(data,progress){
  return {cells,lookup,anchors,featured,byRepo,first,asof,seen,outside,hasOfficialCalendar,unknownDays:cells.filter(c=>c.unknown).length,observed:cells.reduce((s,c)=>s+c.units,0),activeDays:cells.filter(c=>c.units>0).length};
 }
 
+const Q1_TINT=.6;
+// Plot colour and outline for a Classic level, shared by the tiles and the legend. Active days
+// have a contrasting outline that thickens with the level; Q1 is a lighter tint of the Q2 ground.
+function classicPlot(level,arch,p){
+ const active=arch?[p.wave,p.wave,p.grass,p.gold]:[p.grass,p.grass,p.grass2,p.gold];
+ return {
+  fill:level?active[level-1]:arch?p.sea:p.dim,
+  tint:level===1?`fill-opacity="${Q1_TINT}" `:"",
+  stroke:level===4?p.gold:level?p.outline:p.stroke,
+  width:[.8,1.1,1.5,1.7,1.8][level]
+ };
+}
 /**
  * Compact 15x16 tile art. Levels come from GitHub's verified contribution
  * quartiles (or labelled demo-event tiers), never from fabricated events.
- * Footprints 0/5/9/12/15 and silhouettes change in addition to colour.
+ * Footprints 0/7/9/12/15 and silhouettes change in addition to colour.
  * Exact daily count adds optional, monotonic detail only within its level.
  */
 function pixelTile(x,y,level,count,arch,p){
@@ -142,19 +154,17 @@ function pixelTile(x,y,level,count,arch,p){
  const path=(d,c)=>`<path d="${d}" fill="${c}"/>`;
  const circle=(a,b,r,c)=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${c}"/>`;
  const line=(d,c,w=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
- const ground=arch?[p.sea,p.sea,p.wave,p.grass,p.gold]:[p.dim,p.dim,p.grass,p.grass2,p.gold];
+ const plot=classicPlot(level,arch,p);
  const silhouettes=arch?["quiet","sandbar","woodland","workshop","citadel"]:["quiet","sprout","cottage","workshop","townhall"];
- const ring=level===4?p.gold:p.stroke;
  let out=`<g transform="translate(${x} ${y})" class="dw-intensity dw-intensity-${arch?"isle":"town"} dw-tier-${level}" data-art-level="${level}" data-art-detail="${detail}" data-silhouette="${silhouettes[level]}" aria-hidden="true">`;
- out+=rect(0,0,15,16,ground[level],`stroke="${ring}" stroke-width="${level===4?1.8:.8}" opacity="${level?1:.82}"`);
+ out+=rect(0,0,15,16,plot.fill,`${plot.tint}stroke="${plot.stroke}" stroke-width="${plot.width}" opacity="${level?1:.82}"`);
  if(!level){
   // Empty plots have no structures; quiet ≠ an invented contribution.
   if(!arch)out+=rect(0,13,15,3,p.shade,`opacity=".45"`);
  }else if(arch){
   if(level===1){
-   // Tiny sandbar, almost entirely surrounded by water.
-   out+=path("M5 11l2-3 4 2-1 3H5Z",p.sand);
-   out+=rect(7,8,1.5,3,p.grass2);
+   // Small sandbar, surrounded by shallow water.
+   out+=`<path d="M4 11l3-4 4 2 1 3-2 1H5Z" fill="${p.sand}" stroke="${p.shade}" stroke-width=".7"/>`;
   }else if(level===2){
    // Half-tile vegetation-covered island with one tree.
    out+=path("M2 9l4-5 5 1 2 4-2 4H4Z",p.sand);
@@ -185,9 +195,8 @@ function pixelTile(x,y,level,count,arch,p){
   out+=rect(0,13,15,3,p.sand,`opacity=".8"`);
   if(level===1){
    // A sprout, not a miniature version of the level-4 hall.
-   out+=rect(7,10,1.4,4,p.shade);
-   out+=path("M7 11L4 8l3 1 3-2-2 4Z",p.grass2);
-   out+=circle(3,12,1,p.gold);
+   out+=rect(6.9,9,1.3,5,p.shade);
+   out+=path("M7 11L4 8l3 1 4-2-3 4Z",p.shade);
   }else if(level===2){
    // One low cottage.
    out+=rect(4,9,8,5,p.wall,`stroke="${p.shade}" stroke-width=".7"`);
@@ -333,7 +342,7 @@ function calendarRender(raw,options={}){
  const p=colours[theme],arch=layout==="archipelago",dark=theme==="dark",isDemo=data.source==="demo";
  const visible=grid.featured.map(name=>data.repositories.find(r=>r.full_name===name)),overflow=data.repositories.length-visible.length;
  const x0=68,y0=99,dx=19,dy=21,tw=15,th=16;
- const palette=dark?{base:"#102b42",panel:"#182d42",stroke:"#3f7081",dim:"#2a475a",sea:"#163e58",wave:"#4c8094",sand:"#d9bd86",grass:"#83b880",grass2:"#b3d797",bright:"#eacb91",wall:"#f0dcba",roof:"#c87773",shade:"#14283f",text:"#f1f5ed",muted:"#a8c6cb",sky:"#274d65",gold:"#f8d78d",water:"#24495f",path:"#d9d0a8"}:{base:"#e7f2ed",panel:"#fcf9ed",stroke:"#a3c7c5",dim:"#cdded7",sea:"#b6d8d5",wave:"#7caeac",sand:"#efd9a5",grass:"#a1c985",grass2:"#d1df9b",bright:"#d79069",wall:"#fff3d9",roof:"#b86f6b",shade:"#567179",text:"#304b53",muted:"#618188",sky:"#d6eae7",gold:"#d68a54",water:"#cce8e2",path:"#cfb992"};
+ const palette=dark?{base:"#102b42",panel:"#182d42",stroke:"#3f7081",dim:"#2a475a",sea:"#163e58",wave:"#4c8094",sand:"#d9bd86",grass:"#83b880",grass2:"#b3d797",bright:"#eacb91",wall:"#f0dcba",roof:"#c87773",shade:"#14283f",text:"#f1f5ed",muted:"#a8c6cb",sky:"#274d65",gold:"#f8d78d",water:"#24495f",path:"#d9d0a8",outline:"#a8c6cb"}:{base:"#e7f2ed",panel:"#fcf9ed",stroke:"#a3c7c5",dim:"#cdded7",sea:"#b6d8d5",wave:"#7caeac",sand:"#efd9a5",grass:"#a1c985",grass2:"#d1df9b",bright:"#d79069",wall:"#fff3d9",roof:"#b86f6b",shade:"#567179",text:"#304b53",muted:"#618188",sky:"#d6eae7",gold:"#d68a54",water:"#cce8e2",path:"#cfb992",outline:"#567179"};
  const repoColours=["#f8c77e","#89cfaa","#ed9d9b","#97bce9","#d8b6e8"];
  const out=[];
  const rect=(x,y,w,h,fill,rx=0,other="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${other}/>`;
@@ -380,8 +389,11 @@ function calendarRender(raw,options={}){
  // End-anchored so that the caption can never run into the first swatch, whatever font is used.
  out.push(textAt(legendX-9,76,grid.hasOfficialCalendar?"GITHUB CONTRIBUTION LEVEL":"RECORDED UNITS",11,palette.muted,800,`text-anchor="end"`));
  for(const [i,label] of (grid.hasOfficialCalendar?["0","Q1","Q2","Q3","Q4"]:["0","1–2","3–5","6–9","10+"]).entries()){
-  const lx=legendX+i*legendStep,shade=(arch?[palette.sea,palette.sea,palette.wave,palette.grass,palette.gold]:[palette.dim,palette.dim,palette.grass,palette.grass2,palette.gold])[i];
-  if(art==="classic")out.push(rect(lx,66,10,10,shade,2,`stroke="${i===4?palette.gold:palette.stroke}" stroke-width="${i===4?1.8:.7}"`));
+  const lx=legendX+i*legendStep;
+  if(art==="classic"){
+   const plot=classicPlot(i,arch,palette);
+   out.push(rect(lx,66,10,10,plot.fill,2,`${plot.tint}stroke="${plot.stroke}" stroke-width="${plot.width}"`));
+  }
   else {
    // Real art samples, not the unrelated Classic colour swatches. Keep legend metadata
    // outside the date grid and mark the purely illustrative glyphs as decorative.
