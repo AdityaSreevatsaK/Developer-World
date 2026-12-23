@@ -10,12 +10,29 @@
 
 ## See the worlds
 
-| The Isles of Code: archipelago | The Little Buildtown: village |
-| :---: | :---: |
-| ![Real GitHub contributions evolving into animated miniature islands](previews/real-archipelago.gif) | ![GitHub contribution calendar as a miniature village, generated from the maintainer's real GitHub activity](previews/real-village-light.svg) |
-| [Static dark](previews/real-archipelago-dark.svg) · [Light archipelago](previews/real-archipelago-light.svg) · [Motion-free fallback](previews/real-archipelago-still.svg) | [Dark village](previews/real-village-dark.svg) |
+### The Isles of Code: archipelago
 
-The opening GIF reveals the maintainer's actual contributions chronologically; the adjacent village is an SVG whose CSS animation may be suppressed by the viewer. Both are publicly visible snapshots of **the maintainer's account, AdityaSreevatsaK**, not data generated for visitors. **You can create a world from your own GitHub account** by following the instructions below. Generated statistics are truthful to the source's scope and collection date; they are never a live-updating page view.
+<!-- The missing space before "dark" is deliberate: GitHub is reported to rewrite the spaced form for fixed-theme readers and drop the motion condition. -->
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset="previews/real-archipelago-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="previews/real-archipelago-still.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="previews/real-archipelago-dark.svg">
+  <img src="previews/real-archipelago-light.svg" width="100%" alt="The maintainer's real GitHub contributions building up in date order as miniature islands">
+</picture>
+
+[Dark](previews/real-archipelago-dark.svg) · [Light](previews/real-archipelago-light.svg) · [Motion-free](previews/real-archipelago-still.svg) · [GIF](previews/real-archipelago.gif)
+
+### The Little Buildtown: village
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="previews/real-village-dark.svg">
+  <img src="previews/real-village-light.svg" width="100%" alt="The maintainer's real GitHub contributions building up in date order as a miniature village">
+</picture>
+
+[Dark](previews/real-village-dark.svg) · [Light](previews/real-village-light.svg)
+
+Each 16-second loop opens on the complete chart, rebuilds the maintainer's actual contributions in date order, then holds the finished chart. Boats, vehicles, water and clouds are decoration, not data. With reduced motion requested, the archipelago uses its still file and the village SVG switches off its own animation. Both are publicly visible snapshots of **the maintainer's account, AdityaSreevatsaK**, not data generated for visitors. **You can create a world from your own GitHub account** by following the instructions below. Generated statistics are truthful to the source's scope and collection date; they are never a live-updating page view.
 
 ## Run locally
 
@@ -59,7 +76,7 @@ For the simplest automated experience, **fork this repository**, go to **Setting
 - **Four visual growth tiers:** GitHub's NONE/FIRST/SECOND/THIRD/FOURTH_QUARTILE data determines intensity. Classic differentiates all five levels through shape, height and footprint; alternative styles offer further visual variation.
 - **Timeline:** The animation reveals **real recorded calendar dates**, never invented activity.
 - **Real vs demo:** Synthetic examples are always labelled. The default preview uses real data only when present. Missing real data is reported, never silently substituted with a demo.
-- **Exports:** SVG animations may be suppressed by GitHub's image proxy; provide a still SVG for accessibility. The browser can generate a standards-compatible animated GIF locally. **The completed world stays visible for 10 seconds before each GIF loop restarts**, while build-up frames advance every 450 ms. Official-calendar GIFs use 16 chronological frames independently of recent REST event coverage; event-only snapshots retain 8–16 frames.
+- **Exports:** Published SVGs loop a date-ordered reveal using CSS only; downloads and `export.cjs` keep the quieter ambient motion. Some viewers suppress SVG animation, in which case the complete chart is shown; provide a still SVG for accessibility. The browser can generate a standards-compatible animated GIF locally. **The completed world stays visible for 10 seconds before each GIF loop restarts**, while build-up frames advance every 450 ms. Official-calendar GIFs use 16 chronological frames independently of recent REST event coverage; event-only snapshots retain 8–16 frames.
 - **Privacy:** Publishing previews and \`real-activity.json\` makes the collected public account metadata visible in your repository. Inspect it before committing to a fork.
 
 ## Experimental art directions (issue #3)

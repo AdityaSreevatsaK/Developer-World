@@ -2,6 +2,8 @@
 const test=require("node:test"),assert=require("node:assert/strict");
 const {makeSnapshot,interpretEvents}=require("../collect-github.cjs");
 const world=require("../renderer.js");
+const fs=require("node:fs"),os=require("node:os"),path=require("node:path");
+const {generateRealPreviews}=require("../publish-real.cjs");
 const now=new Date("2026-11-17T08:15:00Z"),start=Date.parse("2026-11-17T00:00:00Z")-364*86400000;
 function sampleDays(){
  const days=[];
@@ -51,6 +53,27 @@ test("real calendar uses exact GitHub-visible daily counts, not partial REST tot
  assert.ok(calendar.unknownDays>0&&calendar.unknownDays<=7);
  assert.match(world.render(result),/REAL GITHUB CONTRIBUTIONS/);
  assert.doesNotMatch(world.render(result),/SYNTHETIC DEMO/);
+});
+test("published reveal is opt-in, truthful, complete at rest and absent from the still",async()=>{
+ const raw=await makeSnapshot({token:"test-token-value",now,fetchImpl:makeFetch()});
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),"dw-reveal-"));
+ const metadata=svg=>[...svg.matchAll(/data-date="[^"]+" data-level="[0-4]" data-units="[0-9]+"/g)].map(m=>m[0]);
+ try{
+  const {files}=generateRealPreviews(raw,{directory,login:raw.user.login});
+  for(const file of files){
+   const svg=fs.readFileSync(path.join(directory,file),"utf8"),plain=world.render(raw,{layout:file.includes("village")?"village":"archipelago"});
+   assert.doesNotMatch(plain,/dw-week/,"interactive renders must not replay the reveal");
+   assert.deepEqual(metadata(svg),metadata(plain));
+   assert.equal((svg.match(/<g\b/g)||[]).length,(svg.match(/<\/g>/g)||[]).length);
+   assert.ok(Buffer.byteLength(svg)<350000,file);
+   if(file.includes("still")){assert.doesNotMatch(svg,/dw-week/);assert.match(svg,/\*\{animation:none!important/);continue;}
+   // Each week starts and ends the loop fully shown, and appears after the week before it.
+   const weeks=[...svg.matchAll(/@keyframes dw-w(\d+)\{0%,10%\{opacity:1;transform:none\}12%,([\d.]+)%\{opacity:0;[^}]*\}.*?,to\{opacity:1;transform:none\}\}/g)];
+   assert.deepEqual(weeks.map(m=>+m[1]),Array.from({length:53},(_,i)=>i));
+   assert.ok(weeks.every((m,i)=>!i||+m[2]>+weeks[i-1][2]));
+   assert.match(svg,/prefers-reduced-motion:reduce\)\{\*\{animation:none!important/);
+  }
+ }finally{fs.rmSync(directory,{recursive:true,force:true});}
 });
 test("failure of REST events must not fabricate or erase the authoritative calendar",async()=>{
  const result=await makeSnapshot({token:"test-token-value",now,fetchImpl:makeFetch({restStatus:403})});

@@ -289,6 +289,28 @@ function alternativeTile(x,y,level,count,arch,p,art,date){
  return out+"</g>";
 }
 
+// Published-SVG reveal, as percentages of one loop. The loop starts and ends on the
+// complete chart, so a static rasteriser or a reader who has just arrived sees all data.
+const REVEAL={seconds:16,clearFrom:10,clearTo:12,first:13,last:71,rippleFirst:76,rippleLast:96};
+const WEEK_PX=19,FIRST_WEEK_X=75.5,LAST_WEEK_X=FIRST_WEEK_X+52*WEEK_PX;
+function revealStyles(){
+ const {seconds,clearFrom,clearTo,first,last,rippleFirst,rippleLast}=REVEAL;
+ const pct=n=>+n.toFixed(2)+"%",hidden="{opacity:0;transform:translateY(9px) scale(.3)}",shown="{opacity:1;transform:none}";
+ const back=100-last-1+clearTo,loopX=+(LAST_WEEK_X-(LAST_WEEK_X-FIRST_WEEK_X)*(100-last-1)/back).toFixed(1);
+ let css=`.dw-week .dw-tile{transform-box:fill-box;transform-origin:50% 100%;animation:${seconds}s ease-in-out infinite backwards}`;
+ // Weeks carry the date order; the day delay keeps Sunday-to-Saturday order within each week.
+ for(let d=1;d<7;d++)css+=`.dw-week .dw-tile:nth-child(${d+1}){animation-delay:${+(d*.024).toFixed(3)}s}`;
+ for(let w=0;w<53;w++){
+  const at=first+w*(last-first)/52,hop=rippleFirst+w*(rippleLast-rippleFirst)/52;
+  css+=`#dw-w${w} .dw-tile{animation-name:dw-w${w}}@keyframes dw-w${w}{0%,${clearFrom}%${shown}${clearTo}%,${pct(at)}${hidden}${pct(at+1.6)}{opacity:1;transform:translateY(-3px) scale(1.2)}${pct(at+2.6)},${pct(hop)}${shown}${pct(hop+1.4)}{transform:translateY(-4px)}${pct(hop+2.8)},to${shown}}`;
+ }
+ return css+`.dw-guide{animation:dw-guide ${seconds}s linear infinite}@keyframes dw-guide{0%{transform:translateX(${loopX}px) scaleX(-1)}${clearTo}%{transform:translateX(${FIRST_WEEK_X}px) scaleX(-1)}${first}%{transform:translateX(${FIRST_WEEK_X}px)}${last}%{transform:translateX(${LAST_WEEK_X}px)}${last+1}%{transform:translateX(${LAST_WEEK_X}px) scaleX(-1)}to{transform:translateX(${loopX}px) scaleX(-1)}}`
+  +`.dw-beam{animation:dw-beam ${seconds}s linear infinite}@keyframes dw-beam{0%,${clearTo}%{opacity:0;transform:none}${first}%{opacity:.3;transform:none}${last}%{opacity:.3;transform:translateX(${52*WEEK_PX}px)}${last+2}%,to{opacity:0;transform:translateX(${52*WEEK_PX}px)}}`
+  +`.dw-passer{animation:dw-passer ${seconds}s linear infinite}@keyframes dw-passer{0%{transform:translateX(1150px)}to{transform:translateX(-30px)}}`
+  +`.dw-current{animation:dw-current 2.6s linear infinite}@keyframes dw-current{to{transform:translateX(-44px)}}`
+  +`@keyframes dw-glow{to{opacity:.3}}`;
+}
+
 function calendarRender(raw,options={}){
  const data=normalise(raw),layout=options.layout||"archipelago",theme=options.theme||"dark";
  check(layout==="archipelago"||layout==="village","Invalid layout");
@@ -298,6 +320,8 @@ function calendarRender(raw,options={}){
  if(options.progress!==undefined)check(Number.isSafeInteger(options.progress)&&options.progress>=0,"Invalid progress");
  const frame=options.frame===undefined?0:options.frame;
  check(Number.isSafeInteger(frame)&&frame>=0&&frame<=10000,"Invalid animation frame");
+ // Opt-in: the interactive preview re-renders constantly and must not replay the reveal.
+ const reveal=options.reveal===true&&options.animated!==false;
  const grid=calendarFor(data,options.progress);
  const revealDate=options.revealDate;
  if(revealDate!==undefined){
@@ -321,7 +345,7 @@ function calendarRender(raw,options={}){
  out.push(`<title id="dw-title">Developer World: ${arch?"The Isles of Code":"The Little Buildtown"} contribution calendar</title>`);
  out.push(`<desc id="dw-desc">${isDemo?"Synthetic demonstration. ":grid.hasOfficialCalendar?"Real GitHub contribution calendar. ":"Supplied public GitHub event snapshot. "}53 weeks by 7 weekdays ending ${esc(grid.asof)}; ${grid.activeDays} active dates; ${grid.observed} ${grid.hasOfficialCalendar?"GitHub-visible contributions":"recorded event units"}. ${grid.hasOfficialCalendar?grid.unknownDays+" days not covered by GraphQL, shown as unknown. Public event decorations are a recent partial sample.":"Unrecorded dates are not proof of zero GitHub contributions."} ${overflow} repositories omitted.</desc>`);
  out.push(`<defs><linearGradient id="dw-bg" x2="0" y2="1"><stop stop-color="${palette.sky}"/><stop offset="1" stop-color="${palette.base}"/></linearGradient><linearGradient id="dw-sea" x2="0" y2="1"><stop stop-color="${palette.sea}"/><stop offset="1" stop-color="${palette.water}"/></linearGradient><clipPath id="dw-mask">${rect(0,0,1120,350,"white",16)}</clipPath></defs>`);
- out.push(`<style>text{font-family:Trebuchet MS,Verdana,Arial,sans-serif}.dw-wave{animation:dw-wave 7s ease-in-out infinite alternate}.dw-lantern{animation:dw-glow 3s ease-in-out infinite alternate}.dw-cloud{animation:dw-drift 16s ease-in-out infinite alternate}.dw-boat{animation:dw-sail 8s ease-in-out infinite alternate}.dw-smoke{animation:dw-smoke 5s ease-out infinite}.dw-tile{transition:opacity .2s}.dw-tile:hover{opacity:.75}@keyframes dw-wave{to{transform:translateX(8px);opacity:.35}}@keyframes dw-glow{to{opacity:.55}}@keyframes dw-drift{to{transform:translateX(14px)}}@keyframes dw-sail{to{transform:translateX(11px)}}@keyframes dw-smoke{to{transform:translateY(-9px);opacity:0}}${options.animated===false?"*{animation:none!important;transition:none!important}":""}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>`);
+ out.push(`<style>text{font-family:Trebuchet MS,Verdana,Arial,sans-serif}.dw-wave{animation:dw-wave 7s ease-in-out infinite alternate}.dw-lantern{animation:dw-glow 3s ease-in-out infinite alternate}.dw-cloud{animation:dw-drift 16s ease-in-out infinite alternate}.dw-boat{animation:dw-sail 8s ease-in-out infinite alternate}.dw-smoke{animation:dw-smoke 5s ease-out infinite}.dw-tile{transition:opacity .2s}.dw-tile:hover{opacity:.75}@keyframes dw-wave{to{transform:translateX(8px);opacity:.35}}@keyframes dw-glow{to{opacity:.55}}@keyframes dw-drift{to{transform:translateX(14px)}}@keyframes dw-sail{to{transform:translateX(11px)}}@keyframes dw-smoke{to{transform:translateY(-9px);opacity:0}}${reveal?revealStyles():""}${options.animated===false?"*{animation:none!important;transition:none!important}":""}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>`);
  out.push(`<g clip-path="url(#dw-mask)">`);
  out.push(rect(0,0,1120,350,"url(#dw-bg)"));
  out.push(rect(0,0,1120,61,palette.panel));
@@ -338,29 +362,33 @@ function calendarRender(raw,options={}){
    if(i%4===0)out.push(`<g class="dw-cloud" opacity=".14" style="animation-delay:-${i}s">${circle(cx,cy,12,palette.wall)}${circle(cx+13,cy-7,15,palette.wall)}${rect(cx,cy,28,6,palette.wall,3)}</g>`);
   }
  }
- out.push(textAt(29,20,"DEVELOPER WORLD  /  GITHUB ACTIVITY",9,palette.gold,800,`letter-spacing="1.9"`));
- out.push(textAt(29,46,arch?"The Isles of Code":"The Little Buildtown",22,palette.text,800));
- out.push(textAt(1090,22,isDemo?"SYNTHETIC DEMO  •  NOT REAL ACTIVITY":grid.hasOfficialCalendar?"REAL GITHUB CONTRIBUTIONS  •  "+data.user.login:"RECORDED PUBLIC EVENTS",10,palette.gold,800,`text-anchor="end" letter-spacing="1"`));
- out.push(textAt(1090,44,`${shownDays} active dates  ·  ${shownUnits} ${grid.hasOfficialCalendar?"contributions":"recorded units"}  ·  ${revealDate?"through "+revealDate:grid.hasOfficialCalendar?grid.unknownDays+" dates unavailable":grid.seen+"/"+data.activity.length+" events"}`,11,palette.muted,500,`text-anchor="end"`));
+ out.push(textAt(29,20,"DEVELOPER WORLD  /  GITHUB ACTIVITY",11,palette.gold,800,`letter-spacing="1.6"`));
+ out.push(textAt(29,46,arch?"The Isles of Code":"The Little Buildtown",24,palette.text,800));
+ out.push(textAt(1090,22,isDemo?"SYNTHETIC DEMO  •  NOT REAL ACTIVITY":grid.hasOfficialCalendar?"REAL GITHUB CONTRIBUTIONS  •  "+data.user.login:"RECORDED PUBLIC EVENTS",12,palette.gold,800,`text-anchor="end" letter-spacing="1"`));
+ out.push(textAt(1090,44,`${shownDays} active dates  ·  ${shownUnits} ${grid.hasOfficialCalendar?"contributions":"recorded units"}  ·  ${revealDate?"through "+revealDate:grid.hasOfficialCalendar?grid.unknownDays+" dates unavailable":grid.seen+"/"+data.activity.length+" events"}`,13,palette.muted,500,`text-anchor="end"`));
  const monthLabels=[];
  for(let w=0;w<53;w++){
   const sunday=new Date(grid.first+w*7*86400000), thursday=new Date(grid.first+(w*7+4)*86400000);
   const month=thursday.toLocaleString("en-GB",{timeZone:"UTC",month:"short"});
   if(!w||month!==monthLabels.at(-1)?.month)monthLabels.push({w,month});
  }
- for(const m of monthLabels)out.push(textAt(x0+m.w*dx,87,m.month,9,palette.muted,700));
- for(const [d,name] of [[0,"Sun"],[2,"Tue"],[4,"Thu"],[6,"Sat"]])out.push(textAt(19,y0+d*dy+12,name,9,palette.muted,600));
- out.push(textAt(740,76,grid.hasOfficialCalendar?"GITHUB CONTRIBUTION LEVEL":"RECORDED UNITS",8,palette.muted,800));
+ // A first month that covers only one column would collide with the next label.
+ if(monthLabels.length>1&&monthLabels[1].w<2)monthLabels.shift();
+ for(const m of monthLabels)out.push(textAt(x0+m.w*dx,93,m.month,12,palette.muted,700));
+ for(const [d,name] of [[0,"Sun"],[2,"Tue"],[4,"Thu"],[6,"Sat"]])out.push(textAt(19,y0+d*dy+12,name,12,palette.muted,600));
+ const legendX=grid.hasOfficialCalendar?847:834,legendStep=grid.hasOfficialCalendar?48:51;
+ // End-anchored so that the caption can never run into the first swatch, whatever font is used.
+ out.push(textAt(legendX-9,76,grid.hasOfficialCalendar?"GITHUB CONTRIBUTION LEVEL":"RECORDED UNITS",11,palette.muted,800,`text-anchor="end"`));
  for(const [i,label] of (grid.hasOfficialCalendar?["0","Q1","Q2","Q3","Q4"]:["0","1–2","3–5","6–9","10+"]).entries()){
-  const lx=(grid.hasOfficialCalendar?847:834)+i*(grid.hasOfficialCalendar?48:51),shade=(arch?[palette.sea,palette.sea,palette.wave,palette.grass,palette.gold]:[palette.dim,palette.dim,palette.grass,palette.grass2,palette.gold])[i];
-  if(art==="classic")out.push(rect(lx,67,10,10,shade,2,`stroke="${i===4?palette.gold:palette.stroke}" stroke-width="${i===4?1.8:.7}"`));
+  const lx=legendX+i*legendStep,shade=(arch?[palette.sea,palette.sea,palette.wave,palette.grass,palette.gold]:[palette.dim,palette.dim,palette.grass,palette.grass2,palette.gold])[i];
+  if(art==="classic")out.push(rect(lx,66,10,10,shade,2,`stroke="${i===4?palette.gold:palette.stroke}" stroke-width="${i===4?1.8:.7}"`));
   else {
    // Real art samples, not the unrelated Classic colour swatches. Keep legend metadata
    // outside the date grid and mark the purely illustrative glyphs as decorative.
    const sample=alternativeTile(0,0,i,[0,1,4,8,24][i],arch,palette,art,"legend-"+i);
    out.push('<g transform="translate('+lx+' 65) scale(.72)" aria-hidden="true" data-art-legend="'+i+'">'+sample+'</g>');
   }
-  out.push(textAt(lx+13,76,label,8,palette.muted,600));
+  out.push(textAt(lx+14,76,label,11,palette.muted,600));
  }
  const landmarkByDate=new Map();
  for(const [name,date] of grid.anchors){
@@ -369,7 +397,14 @@ function calendarRender(raw,options={}){
  }
 
  // Tiles are strictly arranged in Sunday-to-Saturday rows and chronological week columns.
+ if(reveal){
+  // Unbuilt plots stay outlined, so the 53 x 7 shape is recognisable throughout the build.
+  out.push(`<defs><pattern id="dw-plots" x="${x0}" y="${y0}" width="${dx}" height="${dy}" patternUnits="userSpaceOnUse">${rect(.5,.5,tw-1,th-1,palette.dim,2,`fill-opacity=".25" stroke="${palette.stroke}" stroke-opacity=".5" stroke-width=".7"`)}</pattern></defs>`);
+  out.push(rect(x0,y0,53*dx,7*dy,"url(#dw-plots)"));
+  out.push(rect(x0-2,y0-4,dx,7*dy+3,palette.gold,4,`class="dw-beam" opacity="0"`));
+ }
  for(const cell of grid.cells){
+  if(reveal&&cell.d===0)out.push(`<g class="dw-week" id="dw-w${cell.w}">`);
   const x=x0+cell.w*dx,y=y0+cell.d*dy,unrevealed=revealDate!==undefined&&cell.date>revealDate&&!cell.future,level=unrevealed?0:cell.level;
   const marks=Object.entries(cell.byRepo).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
   const description=unrevealed?`${cell.date}: date not yet revealed in contribution history animation`:grid.hasOfficialCalendar
@@ -393,12 +428,12 @@ function calendarRender(raw,options={}){
    const mark=landmarkByDate.get(cell.date);
    if(mark && (cell.byRepo[mark.name]||0)>0){
     const mx=x+11,my=y+2;
-    out.push(circle(mx,my,4.4,repoColours[mark.index],`stroke="${palette.shade}" stroke-width="1"`));
-    out.push(textAt(mx,my+2,String(mark.index+1),6,palette.shade,900,`text-anchor="middle"`));
+    out.push(circle(mx,my,5.2,repoColours[mark.index],`stroke="${palette.shade}" stroke-width="1"`));
+    out.push(textAt(mx,my+2.8,String(mark.index+1),8,palette.shade,900,`text-anchor="middle"`));
    }
   }
   if(options.focusDate===cell.date)out.push(rect(x-2,y-2,tw+4,th+4,"none",3,`stroke="${palette.gold}" stroke-width="2"`));
-  out.push("</g>");
+  out.push(reveal&&cell.d===6?"</g></g>":"</g>");
  }
 function repositoryLandmarkSprite(i,units,x,y,p,tint){
  const s=stage(units),windowColour=s>=1?p.gold:p.muted;
@@ -457,24 +492,35 @@ function repositoryLandmarkSprite(i,units,x,y,p,tint){
 }
  // The environment is atmospheric. Only populated date cells indicate recorded activity.
  if(arch){
-  out.push(`<g class="dw-boat" transform="translate(${(frame*3)%31} 0)" opacity=".92">${path("M24 243h24l-6 7H30Z",palette.roof)}${line("M37 243v-17",palette.wall,1.4)}${path("M38 228l11 12H38Z",palette.wall)}</g>`);
+  if(reveal){
+   for(const [i,wy] of [250,259,267].entries())out.push(line(`M${-i*13} ${wy}q11-7 22 0${"t22 0".repeat(53)}`,palette.wave,1.8,`opacity=".85" class="dw-current" style="animation-duration:${[2.6,3.4,2.1][i]}s"`));
+   out.push(`<g class="dw-passer" transform="translate(860 0)">${path("M-9 262h18l-5 6h-9Z",palette.gold)}${line("M0 262v-12",palette.wall,1.4)}${path("M-1 251v9h-8Z",palette.wall)}</g>`);
+   out.push(`<g class="dw-guide" transform="translate(${FIRST_WEEK_X} 0)">${path("M-15 262h30l-7 8H-8Z",palette.roof)}${line("M0 262v-18",palette.wall,1.6)}${path("M2 246l11 14H2Z",palette.wall)}${path("M-2 249v11h-8Z",palette.gold)}</g>`);
+  }else{
+   out.push(`<g class="dw-boat" transform="translate(${(frame*3)%31} 0)" opacity=".92">${path("M24 262h24l-6 7H30Z",palette.roof)}${line("M37 262v-17",palette.wall,1.4)}${path("M38 247l11 12H38Z",palette.wall)}</g>`);
+  }
   out.push(`<g class="dw-boat" transform="translate(${-(frame*2)%24} 0)" style="animation-delay:-3s" opacity=".68">${path("M1082 93h21l-5 6h-10Z",palette.roof)}${line("M1092 93v-15",palette.wall,1.4)}${path("M1093 79l9 11h-9Z",palette.wall)}</g>`);
  }else{
   out.push(line("M7 258Q145 252 285 258T565 258T845 258T1113 258",palette.sand,2,`opacity=".5"`));
+  if(reveal){
+   out.push(`<g class="dw-passer" transform="translate(860 0)">${rect(-4,251,13,8,palette.wall,1,`stroke="${palette.shade}" stroke-width=".8"`)}${path("M-5 252h-5l-3 4v3h8Z",palette.roof)}${circle(-8,260,2.4,palette.shade)}${circle(5,260,2.4,palette.shade)}</g>`);
+   out.push(`<g class="dw-guide" transform="translate(${FIRST_WEEK_X} 0)">${rect(-20,248,40,13,palette.roof,3,`stroke="${palette.shade}" stroke-width=".8"`)}${rect(-16,251,32,5,palette.wall,1)}${rect(-17,245,34,3,palette.shade,1)}${circle(-12,262,3,palette.shade)}${circle(12,262,3,palette.shade)}</g>`);
+  }
  }
  out.push(rect(0,272,1120,78,palette.panel));
  out.push(line("M0 272H1120",palette.stroke,1));
  visible.forEach((r,i)=>{
   const xx=24+i*218,st=grid.byRepo.get(r.full_name);
-  out.push(rect(xx,284,207,54,theme==="dark"?"#223b50":"#f5f3e6",8,`stroke="${palette.stroke}" stroke-width=".7"`));
-  out.push(repositoryLandmarkSprite(i,st.units,xx+25,300,palette,repoColours[i]));
+  out.push(rect(xx,280,207,54,theme==="dark"?"#223b50":"#f5f3e6",8,`stroke="${palette.stroke}" stroke-width=".7"`));
+  out.push(repositoryLandmarkSprite(i,st.units,xx+25,296,palette,repoColours[i]));
   const name=r.name.length>17?r.name.slice(0,15)+"…":r.name;
-  out.push(textAt(xx+51,303,name,12,palette.text,750));
-  out.push(textAt(xx+51,320,`${st.units} units · ${st.events} events · stage ${stage(st.units)}`,10,palette.muted,500));
-  out.push(textAt(xx+51,332,grid.anchors.has(r.full_name)?"Pinned to recorded day":"No in-range landmark",8,palette.muted,500));
+  out.push(textAt(xx+51,298,name,14,palette.text,750));
+  const summary=`${st.units} units · ${st.events} events · stage ${stage(st.units)}`;
+  out.push(textAt(xx+51,314,summary,summary.length>31?10:11,palette.muted,500));
+  out.push(textAt(xx+51,328,grid.anchors.has(r.full_name)?"Pinned to recorded day":"No in-range landmark",10,palette.muted,500));
  });
  if(!visible.length)out.push(textAt(560,315,"A quiet world awaits its first recorded event",15,palette.muted,600,`text-anchor="middle"`));
- out.push(textAt(1090,347,grid.hasOfficialCalendar?`GitHub calendar · ${grid.unknownDays} dates outside API coverage`:overflow?`+${overflow} repositories omitted`:grid.outside?`${grid.outside} events outside calendar window`:"53 weeks · Sunday to Saturday",8,palette.muted,500,`text-anchor="end"`));
+ out.push(textAt(1090,346,grid.hasOfficialCalendar?`GitHub calendar · ${grid.unknownDays} dates outside API coverage`:overflow?`+${overflow} repositories omitted`:grid.outside?`${grid.outside} events outside calendar window`:"53 weeks · Sunday to Saturday",10,palette.muted,500,`text-anchor="end"`));
  out.push("</g></svg>");
  return out.join("");
 }
