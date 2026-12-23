@@ -2,6 +2,13 @@
 
 All notable changes will be recorded here when versioned releases begin. This repository is currently **early-access public source**, with no tagged production release.
 
+## Unreleased: animated README charts (23 December 2026)
+
+- Published SVGs loop a 16-second, date-ordered reveal with visible ambient motion (`reveal` option, set only by `publish-real.cjs`). Stills stay motionless; GIF timing and file names are unchanged.
+- Larger labels in every render; the legend caption no longer runs into its first swatch, and the left boat no longer covers "Sat".
+- Classic active days have a contrasting outline that thickens with the level, and Q1 has a tinted plot and a clearer marker, so they no longer look like empty days in the light theme. The legend draws the same plots, so "0" and "Q1" now differ. Palettes are unchanged.
+- README stacks both charts at full width and leads with the SVGs instead of the GIF.
+
 ## Unreleased: Actions housekeeping (20 December 2026)
 
 - One-day selected routine preview artefacts, seven-day failure diagnostics, no successful master-push upload, full review sheets only on relevant PRs or manual CI.

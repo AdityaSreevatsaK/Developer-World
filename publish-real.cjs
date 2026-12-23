@@ -12,7 +12,7 @@ function generateRealPreviews(raw,{directory=path.join(__dirname,"previews"),log
  const files=[];
  for(const layout of ["archipelago","village"])for(const theme of ["dark","light"]){
   const filename="real-"+layout+"-"+theme+".svg",output=path.join(directory,filename);
-  const svg=world.render(raw,{layout,theme,animated:true});
+  const svg=world.render(raw,{layout,theme,animated:true,reveal:true});
   if(!svg.includes("REAL GITHUB CONTRIBUTIONS")||svg.includes("SYNTHETIC DEMO")||(svg.match(/data-date=/g)||[]).length!==371)throw Error("Preview provenance or grid invalid");
   fs.writeFileSync(output,svg,"utf8");files.push(filename);
  }

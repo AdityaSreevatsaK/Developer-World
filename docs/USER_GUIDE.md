@@ -80,7 +80,7 @@ Once you own a public fork or repository containing the generated assets, refere
 ![My Developer World](https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/refs/heads/master/previews/real-archipelago.gif)
 ~~~
 
-Alternatively use \`previews/real-archipelago-still.svg\` for reduced motion. GitHub's image proxy can filter SVG CSS animation, so prefer the GIF for autonomous animation and a linked still image for accessibility. Do **not** embed \`index.html\`; GitHub README Markdown does not execute interactive web apps.
+Alternatively use \`previews/real-archipelago-still.svg\` for reduced motion. For a sharper image, use \`previews/real-archipelago-dark.svg\` or \`previews/real-archipelago-light.svg\` at full width; they loop a date-ordered reveal, and the `<picture>` blocks in this repository's README show how to switch theme and honour reduced motion. Some viewers filter SVG CSS animation and then show the complete static chart; the GIF animates everywhere. Do **not** embed \`index.html\`; GitHub README Markdown does not execute interactive web apps.
 
 ## 6. Automate your personal world
 

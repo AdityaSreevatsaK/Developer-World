@@ -48,7 +48,9 @@ The renderer rejects malformed inputs, normalises repository and event arrays, s
 
 \`calendarFor(normalised, progress)\` builds exactly 371 day cells: 53 Sunday-to-Saturday weeks anchored to \`generated_at\` (UTC). Each cell has a fixed date and coordinate. Future dates are muted. GraphQL calendar values populate verified cells; days not returned by the API are marked \`unknown\`, not zero. Source event contributions are separately grouped by kind and repository to drive optional decorations.
 
-\`render(snapshot, options)\` emits a self-contained SVG with a grid, month labels, weekday labels, legend, accessible per-day descriptions, world artwork, and up to five recent event-backed repository landmarks. Supported options include \`layout\`, \`theme\`, \`animated\`, \`progress\`, \`frame\`, \`revealDate\` and \`focusDate\`.
+\`render(snapshot, options)\` emits a self-contained SVG with a grid, month labels, weekday labels, legend, accessible per-day descriptions, world artwork, and up to five recent event-backed repository landmarks. Supported options include \`layout\`, \`theme\`, \`animated\`, \`reveal\`, \`progress\`, \`frame\`, \`revealDate\` and \`focusDate\`.
+
+\`reveal: true\` adds the published 16-second CSS loop: complete chart, date-ordered rebuild, then hold. Only \`publish-real.cjs\` sets it, so the interactive preview does not replay it on every render. It is ignored when \`animated\` is false. Tiles are visible without animation, so reduced motion and static viewers show the complete chart. It adds about 21 KB per file.
 
 \`revealDate\` hides future chronological activity **for animation only**. The raw snapshot and official date counts are never overwritten, and the final frame equals the complete available view.
 

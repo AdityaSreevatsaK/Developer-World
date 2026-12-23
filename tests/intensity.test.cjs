@@ -41,6 +41,8 @@ test("five distinct source-backed silhouettes in both worlds and palettes",()=>{
   }
   assert.match(svg,/>Q1<\/text>/);
   assert.match(svg,/>Q4<\/text>/);
+  const swatches=[...svg.matchAll(/<rect x="\d+" y="66" (width="10" height="10" .*?)\/>/g)].map(m=>m[1]);
+  assert.equal(new Set(swatches).size,5,"every legend swatch must differ, including 0 and Q1");
   assert.doesNotMatch(tile(svg,"2026-11-08"),/data-art-level=/,"unknown history must not acquire invented art");
   assert.doesNotMatch(tile(svg,"2026-11-19"),/data-art-level=/,"future dates must not acquire real activity art");
   assert.ok(svg.length<350000,"SVG over profile-ready size budget");

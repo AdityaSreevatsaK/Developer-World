@@ -33,7 +33,7 @@ The two sides represent the **same saved, genuine GitHub account snapshot**. The
 | Verified GitHub level | Archipelago silhouette | Village silhouette | Main visual distinction |
 | --- | --- | --- | --- |
 | NONE | Quiet water | Empty lot | No buildings or invented activity |
-| FIRST_QUARTILE | Tiny sandbar | Single sprout | Very small occupied footprint |
+| FIRST_QUARTILE | Small sandbar in shallow water | Single sprout on a tinted plot | Small marker, lighter tint of the Q2 plot, thinnest active outline |
 | SECOND_QUARTILE | Vegetated half-tile island | Small single-room cottage | Larger land or roof and wall |
 | THIRD_QUARTILE | Developed island with workshop | Taller workshop, chimney and windows | Noticeably taller and denser structure |
 | FOURTH_QUARTILE | Full-tile gold-framed citadel, tower and beacon | Full-width gold-framed civic hall and tall tower | Strong outline, larger footprint, maximum height and detail |
