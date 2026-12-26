@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-25T09:27:40.994Z",
+  "generated_at": "2026-12-26T08:59:44.488Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -13,14 +13,14 @@
       "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python"
     },
     {
-      "full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "name": "agent-quality-gate",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate"
+      "full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "name": "AdityaSreevatsaK",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK"
     },
     {
-      "full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
-      "name": "agentic-engineering-toolkit",
-      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit"
+      "full_name": "AdityaSreevatsaK/agent-project-builder",
+      "name": "agent-project-builder",
+      "url": "https://github.com/AdityaSreevatsaK/agent-project-builder"
     },
     {
       "full_name": "AdityaSreevatsaK/Airworthy",
@@ -35,166 +35,6 @@
   ],
   "activity": [
     {
-      "id": "public-24734359905",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
-      "occurred_at": "2026-12-24T12:58:49Z",
-      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python",
-      "count": 1
-    },
-    {
-      "id": "public-24734370021",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
-      "occurred_at": "2026-12-24T12:58:55Z",
-      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python",
-      "count": 1
-    },
-    {
-      "id": "public-24734420347",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
-      "occurred_at": "2026-12-24T12:59:24Z",
-      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python",
-      "count": 1
-    },
-    {
-      "id": "public-24734600856",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T13:01:07Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24734699878",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
-      "occurred_at": "2026-12-24T13:02:03Z",
-      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python",
-      "count": 1
-    },
-    {
-      "id": "public-24735404616",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
-      "occurred_at": "2026-12-24T13:08:38Z",
-      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python",
-      "count": 1
-    },
-    {
-      "id": "public-24735792397",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T13:12:20Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24736508106",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T13:19:02Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24736815971",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T13:21:58Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24737226007",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
-      "occurred_at": "2026-12-24T13:25:45Z",
-      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python",
-      "count": 1
-    },
-    {
-      "id": "public-24737363578",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T13:27:02Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24737556843",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T13:28:52Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24738175274",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T13:34:43Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24738463641",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T13:37:30Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24738730284",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T13:39:59Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24739034336",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T13:42:55Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24740282866",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T13:54:35Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24740875519",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T14:00:11Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24764299294",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
-      "occurred_at": "2026-12-24T17:42:27Z",
-      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python",
-      "count": 1
-    },
-    {
-      "id": "public-24764420302",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-24T17:43:41Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
       "id": "public-24767755821",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
@@ -208,14 +48,6 @@
       "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
       "occurred_at": "2026-12-24T18:25:56Z",
       "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python",
-      "count": 1
-    },
-    {
-      "id": "public-24768644012",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "occurred_at": "2026-12-24T18:26:46Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate",
       "count": 1
     },
     {
@@ -275,19 +107,11 @@
       "count": 1
     },
     {
-      "id": "public-24826838075",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "occurred_at": "2026-12-25T06:25:21Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate",
-      "count": 1
-    },
-    {
       "id": "public-24827085981",
       "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "repo_full_name": "AdityaSreevatsaK/agent-project-builder",
       "occurred_at": "2026-12-25T06:28:31Z",
-      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit",
+      "url": "https://github.com/AdityaSreevatsaK/agent-project-builder",
       "count": 1
     },
     {
@@ -299,27 +123,11 @@
       "count": 1
     },
     {
-      "id": "public-24827545907",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "occurred_at": "2026-12-25T06:34:22Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate",
-      "count": 1
-    },
-    {
-      "id": "public-24827680388",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "occurred_at": "2026-12-25T06:36:02Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate",
-      "count": 1
-    },
-    {
       "id": "public-24828081181",
       "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "repo_full_name": "AdityaSreevatsaK/agent-project-builder",
       "occurred_at": "2026-12-25T06:41:02Z",
-      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit",
+      "url": "https://github.com/AdityaSreevatsaK/agent-project-builder",
       "count": 1
     },
     {
@@ -328,14 +136,6 @@
       "repo_full_name": "AdityaSreevatsaK/Airworthy",
       "occurred_at": "2026-12-25T06:47:43Z",
       "url": "https://github.com/AdityaSreevatsaK/Airworthy",
-      "count": 1
-    },
-    {
-      "id": "public-24828621675",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "occurred_at": "2026-12-25T06:47:46Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate",
       "count": 1
     },
     {
@@ -371,43 +171,11 @@
       "count": 1
     },
     {
-      "id": "public-24830441509",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "occurred_at": "2026-12-25T07:10:17Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate",
-      "count": 1
-    },
-    {
-      "id": "public-24830441724",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "occurred_at": "2026-12-25T07:10:17Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate",
-      "count": 1
-    },
-    {
-      "id": "public-24831165609",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "occurred_at": "2026-12-25T07:19:11Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate",
-      "count": 1
-    },
-    {
       "id": "public-24831488297",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
       "occurred_at": "2026-12-25T07:23:15Z",
       "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24831872655",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "occurred_at": "2026-12-25T07:28:01Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate",
       "count": 1
     },
     {
@@ -437,9 +205,9 @@
     {
       "id": "public-24833769258",
       "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "repo_full_name": "AdityaSreevatsaK/agent-project-builder",
       "occurred_at": "2026-12-25T07:51:31Z",
-      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit",
+      "url": "https://github.com/AdityaSreevatsaK/agent-project-builder",
       "count": 1
     },
     {
@@ -459,35 +227,19 @@
       "count": 1
     },
     {
-      "id": "public-24836695108",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "occurred_at": "2026-12-25T08:27:35Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate",
-      "count": 1
-    },
-    {
       "id": "public-24836691859",
       "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "repo_full_name": "AdityaSreevatsaK/agent-project-builder",
       "occurred_at": "2026-12-25T08:27:37Z",
-      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit",
+      "url": "https://github.com/AdityaSreevatsaK/agent-project-builder",
       "count": 1
     },
     {
       "id": "public-24839174248",
       "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agentic-engineering-toolkit",
+      "repo_full_name": "AdityaSreevatsaK/agent-project-builder",
       "occurred_at": "2026-12-25T08:59:04Z",
-      "url": "https://github.com/AdityaSreevatsaK/agentic-engineering-toolkit",
-      "count": 1
-    },
-    {
-      "id": "public-24839792608",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-quality-gate",
-      "occurred_at": "2026-12-25T09:06:52Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-quality-gate",
+      "url": "https://github.com/AdityaSreevatsaK/agent-project-builder",
       "count": 1
     },
     {
@@ -529,18 +281,133 @@
       "occurred_at": "2026-12-25T09:21:53Z",
       "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
       "count": 1
+    },
+    {
+      "id": "public-24841853340",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/agent-project-builder",
+      "occurred_at": "2026-12-25T09:32:57Z",
+      "url": "https://github.com/AdityaSreevatsaK/agent-project-builder",
+      "count": 1
+    },
+    {
+      "id": "public-24841856602",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
+      "occurred_at": "2026-12-25T09:32:59Z",
+      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK",
+      "count": 1
+    },
+    {
+      "id": "public-24853998683",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T12:15:28Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24854096635",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T12:16:48Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24854534657",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T12:22:49Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24854970950",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T12:28:42Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24854984483",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T12:28:54Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24855042073",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T12:29:41Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24855806320",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T12:40:02Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24878922212",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T17:50:12Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24879958264",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T18:04:37Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24880220722",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T18:08:13Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24880287028",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-25T18:09:09Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-24887139374",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
+      "occurred_at": "2026-12-25T19:45:31Z",
+      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python",
+      "count": 1
+    },
+    {
+      "id": "public-24937654981",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-26T08:49:01Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
     }
   ],
   "contribution_calendar": {
-    "from": "2025-12-26",
-    "to": "2026-12-25",
-    "total_contributions": 10851,
+    "from": "2025-12-27",
+    "to": "2026-12-26",
+    "total_contributions": 10923,
     "days": [
-      {
-        "date": "2025-12-26",
-        "count": 2,
-        "level": "FIRST_QUARTILE"
-      },
       {
         "date": "2025-12-27",
         "count": 0,
@@ -2353,12 +2220,17 @@
       },
       {
         "date": "2026-12-24",
-        "count": 425,
+        "count": 434,
         "level": "SECOND_QUARTILE"
       },
       {
         "date": "2026-12-25",
-        "count": 152,
+        "count": 209,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-26",
+        "count": 8,
         "level": "FIRST_QUARTILE"
       }
     ]
