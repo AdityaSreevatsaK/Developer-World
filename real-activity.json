@@ -1,27 +1,12 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-27T09:23:04.165Z",
+  "generated_at": "2026-12-28T10:18:47.409Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
   },
   "repositories": [
-    {
-      "full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
-      "name": "100DaysOfCode_Python",
-      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python"
-    },
-    {
-      "full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
-      "name": "AdityaSreevatsaK",
-      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK"
-    },
-    {
-      "full_name": "AdityaSreevatsaK/agent-project-builder",
-      "name": "agent-project-builder",
-      "url": "https://github.com/AdityaSreevatsaK/agent-project-builder"
-    },
     {
       "full_name": "AdityaSreevatsaK/Personal-Command-Centre",
       "name": "Personal-Command-Centre",
@@ -29,190 +14,6 @@
     }
   ],
   "activity": [
-    {
-      "id": "public-24841853340",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/agent-project-builder",
-      "occurred_at": "2026-12-25T09:32:57Z",
-      "url": "https://github.com/AdityaSreevatsaK/agent-project-builder",
-      "count": 1
-    },
-    {
-      "id": "public-24841856602",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/AdityaSreevatsaK",
-      "occurred_at": "2026-12-25T09:32:59Z",
-      "url": "https://github.com/AdityaSreevatsaK/AdityaSreevatsaK",
-      "count": 1
-    },
-    {
-      "id": "public-24853998683",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-25T12:15:28Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24854096635",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-25T12:16:48Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24854534657",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-25T12:22:49Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24854970950",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-25T12:28:42Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24854984483",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-25T12:28:54Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24855042073",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-25T12:29:41Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24855806320",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-25T12:40:02Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24878922212",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-25T17:50:12Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24879958264",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-25T18:04:37Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24880220722",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-25T18:08:13Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24880287028",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-25T18:09:09Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24887139374",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/100DaysOfCode_Python",
-      "occurred_at": "2026-12-25T19:45:31Z",
-      "url": "https://github.com/AdityaSreevatsaK/100DaysOfCode_Python",
-      "count": 1
-    },
-    {
-      "id": "public-24937654981",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-26T08:49:01Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24939219482",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-26T09:13:18Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24939249952",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-26T09:13:45Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24940029355",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-26T09:25:51Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24940554320",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-26T09:33:55Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24941017776",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-26T09:41:05Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24941194388",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-26T09:43:45Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24941195234",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-26T09:43:48Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
-    {
-      "id": "public-24941196244",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
-      "occurred_at": "2026-12-26T09:43:50Z",
-      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
-      "count": 1
-    },
     {
       "id": "public-24965554472",
       "kind": "pr_opened",
@@ -428,18 +229,125 @@
       "occurred_at": "2026-12-27T09:18:45Z",
       "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
       "count": 1
+    },
+    {
+      "id": "public-25036773854",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-27T09:25:36Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25043883788",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-27T11:12:39Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25045085002",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-27T11:30:30Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25045100354",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-27T11:30:45Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25046402299",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-27T11:49:56Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25048123820",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-27T12:14:54Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25052425136",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-27T13:15:56Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25065667872",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-27T16:13:03Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25072338123",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-27T17:40:31Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25119874661",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T04:34:06Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25119922963",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T04:34:45Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25147504951",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T09:47:35Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25147507709",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T09:47:37Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
+    },
+    {
+      "id": "public-25149794223",
+      "kind": "pr_opened",
+      "repo_full_name": "AdityaSreevatsaK/Personal-Command-Centre",
+      "occurred_at": "2026-12-28T10:10:01Z",
+      "url": "https://github.com/AdityaSreevatsaK/Personal-Command-Centre",
+      "count": 1
     }
   ],
   "contribution_calendar": {
-    "from": "2025-12-28",
-    "to": "2026-12-27",
-    "total_contributions": 11047,
+    "from": "2025-12-29",
+    "to": "2026-12-28",
+    "total_contributions": 11109,
     "days": [
-      {
-        "date": "2025-12-28",
-        "count": 0,
-        "level": "NONE"
-      },
       {
         "date": "2025-12-29",
         "count": 1,
@@ -2257,7 +2165,12 @@
       },
       {
         "date": "2026-12-27",
-        "count": 35,
+        "count": 87,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-28",
+        "count": 10,
         "level": "FIRST_QUARTILE"
       }
     ]
