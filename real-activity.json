@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "source": "github",
-  "generated_at": "2026-12-30T09:50:14.324Z",
+  "generated_at": "2026-12-31T09:49:27.179Z",
   "user": {
     "login": "AdityaSreevatsaK",
     "url": "https://github.com/AdityaSreevatsaK"
@@ -20,416 +20,99 @@
   ],
   "activity": [
     {
-      "id": "public-25119874661",
+      "id": "public-25469525315",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T04:34:06Z",
+      "occurred_at": "2026-12-30T16:32:12Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
       "count": 1
     },
     {
-      "id": "public-25119922963",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T04:34:45Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25147504951",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T09:47:35Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25147507709",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T09:47:37Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25149794223",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T10:10:01Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25199703788",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T17:52:34Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25200477227",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T17:59:39Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25200555913",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T18:00:22Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25201121226",
+      "id": "public-25475390155",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Airworthy",
-      "occurred_at": "2026-12-28T18:05:28Z",
+      "occurred_at": "2026-12-30T17:24:49Z",
       "url": "https://github.com/AdityaSreevatsaK/Airworthy",
       "count": 1
     },
     {
-      "id": "public-25205133425",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Airworthy",
-      "occurred_at": "2026-12-28T18:42:11Z",
-      "url": "https://github.com/AdityaSreevatsaK/Airworthy",
-      "count": 1
-    },
-    {
-      "id": "public-25206089000",
+      "id": "public-25479454605",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T18:51:00Z",
+      "occurred_at": "2026-12-30T18:02:54Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
       "count": 1
     },
     {
-      "id": "public-25206532927",
+      "id": "public-25479801183",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T18:55:06Z",
+      "occurred_at": "2026-12-30T18:06:08Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
       "count": 1
     },
     {
-      "id": "public-25206665920",
+      "id": "public-25481406388",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T18:56:16Z",
+      "occurred_at": "2026-12-30T18:21:17Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
       "count": 1
     },
     {
-      "id": "public-25208150442",
+      "id": "public-25481626730",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T19:09:56Z",
+      "occurred_at": "2026-12-30T18:23:22Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
       "count": 1
     },
     {
-      "id": "public-25208177090",
+      "id": "public-25482622085",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T19:10:10Z",
+      "occurred_at": "2026-12-30T18:32:48Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
       "count": 1
     },
     {
-      "id": "public-25208605107",
+      "id": "public-25484055068",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-28T19:14:11Z",
+      "occurred_at": "2026-12-30T18:46:37Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
       "count": 1
     },
     {
-      "id": "public-25286032339",
+      "id": "public-25485671099",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T09:45:27Z",
+      "occurred_at": "2026-12-30T19:02:18Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
       "count": 1
     },
     {
-      "id": "public-25286713448",
+      "id": "public-25485736696",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T09:52:16Z",
+      "occurred_at": "2026-12-30T19:02:55Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
       "count": 1
     },
     {
-      "id": "public-25286753098",
+      "id": "public-25486096431",
       "kind": "pr_opened",
       "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T09:52:39Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25291843669",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T10:42:27Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25292434826",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T10:48:15Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25309419125",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T13:31:34Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25311336586",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T13:48:48Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25312662983",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T14:00:35Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25328742472",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T16:16:40Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25330753314",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T16:33:56Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25331348812",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T16:39:03Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25331691116",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T16:42:00Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25333642227",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T16:58:36Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25335665865",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T17:16:00Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25335697216",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T17:16:16Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25338848857",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T17:43:51Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25340142133",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T17:55:25Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25340882918",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T18:02:05Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25341422080",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T18:06:51Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25341715079",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T18:09:30Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25341983462",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Airworthy",
-      "occurred_at": "2026-12-29T18:11:56Z",
-      "url": "https://github.com/AdityaSreevatsaK/Airworthy",
-      "count": 1
-    },
-    {
-      "id": "public-25342918031",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T18:20:26Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25343428348",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T18:25:04Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25344387755",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T18:33:45Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25344613583",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Airworthy",
-      "occurred_at": "2026-12-29T18:35:48Z",
-      "url": "https://github.com/AdityaSreevatsaK/Airworthy",
-      "count": 1
-    },
-    {
-      "id": "public-25346303902",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T18:51:16Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25346718273",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T18:55:05Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25348321922",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Airworthy",
-      "occurred_at": "2026-12-29T19:09:50Z",
-      "url": "https://github.com/AdityaSreevatsaK/Airworthy",
-      "count": 1
-    },
-    {
-      "id": "public-25351026993",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Airworthy",
-      "occurred_at": "2026-12-29T19:34:50Z",
-      "url": "https://github.com/AdityaSreevatsaK/Airworthy",
-      "count": 1
-    },
-    {
-      "id": "public-25351665793",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T19:40:53Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25351754285",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T19:41:43Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25353181557",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T19:55:06Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25353225713",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-29T19:55:31Z",
-      "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
-      "count": 1
-    },
-    {
-      "id": "public-25416156927",
-      "kind": "pr_opened",
-      "repo_full_name": "AdityaSreevatsaK/Taiyou-Home",
-      "occurred_at": "2026-12-30T07:59:01Z",
+      "occurred_at": "2026-12-30T19:06:24Z",
       "url": "https://github.com/AdityaSreevatsaK/Taiyou-Home",
       "count": 1
     }
   ],
   "contribution_calendar": {
-    "from": "2025-12-31",
-    "to": "2026-12-30",
-    "total_contributions": 11623,
+    "from": "2026-01-01",
+    "to": "2026-12-31",
+    "total_contributions": 11716,
     "days": [
-      {
-        "date": "2025-12-31",
-        "count": 0,
-        "level": "NONE"
-      },
       {
         "date": "2026-01-01",
         "count": 0,
@@ -2237,17 +1920,22 @@
       },
       {
         "date": "2026-12-28",
-        "count": 86,
+        "count": 81,
         "level": "FIRST_QUARTILE"
       },
       {
         "date": "2026-12-29",
-        "count": 78,
+        "count": 75,
         "level": "FIRST_QUARTILE"
       },
       {
         "date": "2026-12-30",
-        "count": 42,
+        "count": 122,
+        "level": "FIRST_QUARTILE"
+      },
+      {
+        "date": "2026-12-31",
+        "count": 21,
         "level": "FIRST_QUARTILE"
       }
     ]
@@ -2255,7 +1943,7 @@
   "coverage": {
     "calendar": "GitHub GraphQL contributionsCollection, visible to the workflow token",
     "events": "GitHub REST public events, up to 300 most recent events; incomplete by design",
-    "rest_events_checked": 300,
+    "rest_events_checked": 98,
     "public_event_warning": null
   }
 }
